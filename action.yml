@@ -1,0 +1,249 @@
+name: "accessfy.ai Accessibility Gate"
+description: "Check your pages for WCAG 2.2 accessibility issues on every pull request and fail the build when they get worse."
+author: "accessfy.ai"
+
+inputs:
+  urls:
+    description: |
+      URLs to scan: one per line (or separated by "comma + space"). A comma with no space is part of the URL
+      (for example ?ids=1,2 is not split). Lines starting with # are comments. Leave empty when you use `sitemap`
+      or "urls" in .accessfyrc.json.
+      Example:
+        https://example.com
+        https://example.com/about
+    required: false
+    default: ""
+
+  sitemap:
+    description: "Sitemap URL (https). Sitemap indexes and .xml.gz files are supported; only URLs on the same host are scanned."
+    required: false
+    default: ""
+
+  max-pages:
+    description: "Scan at most this many pages (1-1000). Empty means the value in .accessfyrc.json, otherwise 50. A larger \"maxPages\" in .accessfyrc.json is capped at 1000."
+    required: false
+    default: ""
+
+  concurrency:
+    description: "Pages scanned at the same time (1-10). The action waits when the server asks it to (Retry-After)."
+    required: false
+    default: "3"
+
+  api-url:
+    description: "accessfy.ai panel base URL (default: https://app.accessfy.ai). Requests go to POST {api-url}/api/audit/ci. https:// is required except for localhost, 127.0.0.1 and [::1]."
+    required: false
+    default: "https://app.accessfy.ai"
+
+  api-key:
+    description: |
+      Your accessfy.ai API key (afy_live_…, with the `audit:ci` scope; Team plan and above). Create it in the panel under
+      Settings → API keys and store it as a GitHub secret: `api-key: ${{ secrets.ACCESSFY_API_KEY }}`. Never write the key in plain text.
+      Pull requests from forks get no secrets: there the action skips the check with a notice and succeeds (`exit-reason: skipped-no-key`).
+    required: true
+
+  engine-url:
+    description: "Deprecated and ignored. The live view now opens through `api-url`; the API key is never sent to the engine directly."
+    required: false
+    deprecationMessage: "engine-url is deprecated and ignored; the live view opens through api-url."
+
+  level:
+    description: "Gate level: A, AA or AAA (default: AA). Every page is always checked against all WCAG 2.2 criteria up to AAA, and the score and counts come from that check; `level` only sets which findings count for the gate (critical findings and failed criteria)."
+    required: false
+    default: "AA"
+
+  threshold:
+    description: "Passing score from 0 to 100 (default: 80). A page below it fails. A page that could not be measured (no score) fails too. `min-score` takes priority when set."
+    required: false
+    default: "80"
+
+  fail-on-critical:
+    description: "Fail when there is a critical finding: true or false only (default: true). `fail-on` takes priority when set."
+    required: false
+    default: "true"
+
+  fail-on:
+    description: "Fail on findings at this severity or above: critical, serious, moderate, minor or none. Empty means the value in .accessfyrc.json, otherwise it follows `fail-on-critical`."
+    required: false
+    default: ""
+
+  min-score:
+    description: "Minimum score from 0 to 100 for every page. Empty means the value in .accessfyrc.json, otherwise `threshold`."
+    required: false
+    default: ""
+
+  baseline:
+    description: "Path to a baseline file in the repository (created with `update-baseline`). The report then shows new, fixed and unchanged findings."
+    required: false
+    default: ""
+
+  only-new:
+    description: "true: fail only on findings that are not in the baseline (needs `baseline`). Default: false."
+    required: false
+    default: "false"
+
+  update-baseline:
+    description: "true: write this run's findings to the `baseline` file and to the report folder (commit it in a later step). Findings do not fail the job in this mode. Default: false."
+    required: false
+    default: "false"
+
+  config:
+    description: "Path to the settings file. Empty means .accessfyrc.json (or the \"accessfy\" field in package.json) in the workspace root, if present."
+    required: false
+    default: ""
+
+  comment-on-pr:
+    description: "true: post the report as one pull request comment and update it on every run. Needs `permissions: pull-requests: write`. Pull requests from forks get a read-only token, so no comment is written there. Default: false."
+    required: false
+    default: "false"
+
+  github-token:
+    description: "Token used to write the pull request comment (default: the job's GITHUB_TOKEN)."
+    required: false
+    default: "${{ github.token }}"
+
+  preview-paths:
+    description: |
+      For `deployment_status` events (Vercel, Netlify and other providers that report deployments to GitHub): paths to check on the
+      preview address, one per line (default: /). Only paths that start with a single / are used; `urls` and `sitemap` are not used then.
+    required: false
+    default: "/"
+
+  preview-comment:
+    description: "For `deployment_status` events: true writes one comment with the result on the pull request of the deployed commit and updates it on later deployments. Needs `permissions: pull-requests: write`. Default: true."
+    required: false
+    default: "true"
+
+  fix-pr:
+    description: |
+      true: after the check, ask accessfy.ai Code Fix for fixes, apply them to your source files and open one pull request
+      (branch accessfy/fix-...) with the changes, then post a recheck comment on it. Default: false. Needs the Team plan or higher,
+      `permissions: contents: write` and `pull-requests: write`, and "Allow GitHub Actions to create and approve pull requests"
+      in the repository settings. Off for pull requests from forks and for pull_request_target. Fixes that cannot be applied safely
+      are listed in the pull request for a person to do.
+    required: false
+    default: "false"
+
+  fix-pr-max:
+    description: "Ask for at most this many fixes in one run (1-50). Default: 20."
+    required: false
+    default: "20"
+
+  fix-pr-min-severity:
+    description: "Only fix issues at this severity or above: critical, serious, moderate or minor. Default: minor."
+    required: false
+    default: "minor"
+
+  scenario:
+    description: |
+      Path of a scenario file (YAML or JSON) in the repository, to check pages behind a login or pages that change after a click.
+      The steps (goto, click, fill, wait, audit) run in Chromium with Playwright, which an earlier step must install
+      (npm install --no-save playwright && npx playwright install --with-deps chromium). Every audit step checks the page as the
+      browser shows it at that moment. `urls` and `sitemap` are not used then; the gate inputs work the same. Passwords go in the
+      step's `env` from secrets and are read with { env: NAME }; they are masked in the log. Needs an API key with the `mcp` scope.
+      On a `deployment_status` event the scenario's `baseUrl` is replaced by the preview address. Default: empty (off).
+    required: false
+    default: ""
+
+  summary:
+    description: "true: write the report to the job summary page. Default: true."
+    required: false
+    default: "true"
+
+  lang:
+    description: "Language of the job summary, the comment and the messages: en, tr or nl (default: en)."
+    required: false
+    default: "en"
+
+  report:
+    description: "Extra report files, comma separated: pdf, xlsx, html, sarif, md, json (the same reports as the Chrome extension and the CLI). Empty: none. PDF needs a saved scan of a verified site. The action runs on the Team plan and above, so these are always full reports with every finding."
+    required: false
+    default: ""
+
+  report-dir:
+    description: "Folder inside the workspace for all report files (default: accessfy-report). Upload it with actions/upload-artifact. Paths that leave the workspace, also through a symbolic link, are refused."
+    required: false
+    default: ""
+
+  sarif-file:
+    description: "File to write the SARIF report to (default: accessfy.sarif). Upload it with github/codeql-action/upload-sarif."
+    required: false
+    default: "accessfy.sarif"
+
+  live:
+    description: "Stream the scan to your accessfy.ai dashboard: true or false only (default: false). Uses `api-url` and `api-key`."
+    required: false
+    default: "false"
+
+  dashboard-url:
+    description: "Dashboard address used for the live view link."
+    required: false
+    default: "https://app.accessfy.ai"
+
+outputs:
+  score:
+    description: "Lowest score (0-100) among pages that have a score; empty when no page has a score."
+
+  passed:
+    description: "Whether the gate passed (true/false). Empty when the check was skipped (pull request from a fork, no key)."
+
+  sarif-file:
+    description: "Path of the SARIF report (empty when no SARIF was written)."
+
+  sarif-valid:
+    description: "Whether the SARIF file is complete and valid (true/false). It is false, and no file is written, when any URL failed or the engine returned no SARIF; make the upload-sarif step depend on it."
+
+  sarif-truncated:
+    description: "Whether the SARIF was cut to fit the GitHub code scanning limit (25,000 results / 10 MB gzip). The most severe results are kept."
+
+  summary:
+    description: "The job summary Markdown."
+
+  new-count:
+    description: "Findings that are not in the baseline (empty without `baseline`)."
+
+  fixed-count:
+    description: "Baseline findings that are gone (empty without `baseline`)."
+
+  locked-count:
+    description: "Findings whose details are locked on your plan."
+
+  ignored-count:
+    description: "Findings ignored by .accessfyrc.json (they do not change the score)."
+
+  pages-scanned:
+    description: "Number of pages scanned with a score."
+
+  stopped-early:
+    description: "true when the plan or the monthly quota stopped the run before every page was scanned."
+
+  exit-reason:
+    description: "passed, gate-failed, scan-error, stopped-early, report-error (a file asked for in `report` could not be written), skipped-no-key (pull request from a fork: no secrets, so no check ran) or skipped-no-preview (a deployment_status event without a ready preview address)."
+
+  report-dir:
+    description: "Folder with the report files (upload it with actions/upload-artifact)."
+
+  report-files:
+    description: "Report files written in this run, one per line (accessfy-report.json, accessfy-summary.md, and when used accessfy-pr-comment.md, accessfy-baseline.json and the `report` formats)."
+
+  comment-url:
+    description: "Link to the pull request comment (empty when none was written)."
+
+  preview-url:
+    description: "The preview address that was checked on a `deployment_status` event (empty otherwise)."
+
+  fix-pr-url:
+    description: "Link to the fix pull request (empty when none was opened)."
+
+  fix-pr-branch:
+    description: "Branch of the fix pull request (accessfy/fix-...), empty when none was opened."
+
+  fixes-applied:
+    description: "Number of fixes applied in the fix pull request (0 when `fix-pr` is off or nothing could be applied)."
+
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+runs:
+  using: "node24"
+  main: "dist/index.mjs"
