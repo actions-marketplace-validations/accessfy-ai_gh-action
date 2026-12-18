@@ -140,7 +140,7 @@ var LIB_TEXT = {
     gateCritical: (n) => `${n} critical ${n === 1 ? "violation" : "violations"}`,
     gateRejected: (why) => `The server said passed, but the local gate rejected it: ${why}`,
     capNote: "\n\n> The summary was shortened because of the GitHub limit (1 MiB); the full results are in the accessfy.ai dashboard.",
-    title: (ok, level) => `## ${ok ? "\u2705" : "\u274C"} accessfy.ai accessibility gate \u2014 WCAG 2.2 ${level}`,
+    title: (ok, level) => `## ${ok ? "\u2705" : "\u274C"} Accessfy accessibility gate \u2014 WCAG 2.2 ${level}`,
     threshold: (th) => `Passing score: **${th}/100**`,
     watchLive: "Watch live in the dashboard",
     tableHead: "| URL | Score | Result | Definite violations (gate) | Critical | Total findings (heuristics included) |",
@@ -155,10 +155,10 @@ var LIB_TEXT = {
     localGate: "### Local gate check",
     scanErrors: "### Scan errors",
     footer: '_The gate decides only on definite (automated, deterministic) violations. "Total findings" also includes heuristic rules and matches the accessfy.ai dashboard report. Each scan is one page; on live sites dynamic content (sliders, lazy loading) can move the score by a few points between scans. 0 findings does not mean the page conforms._',
-    annScanError: "accessfy.ai: scan error",
-    annCritical: "accessfy.ai: critical violation",
-    annBelow: "accessfy.ai: below the threshold",
-    annPassed: "accessfy.ai: passed",
+    annScanError: "Accessfy: scan error",
+    annCritical: "Accessfy: critical violation",
+    annBelow: "Accessfy: below the threshold",
+    annPassed: "Accessfy: passed",
     annMore: (n) => ` (+${n} more ${n === 1 ? "URL" : "URLs"} at this level; see the job summary, GitHub shows at most 10 annotations per level)`,
     badUrl: (label) => `${label} is not a valid address. Use a full address such as https://app.accessfy.ai.`,
     onlyHttps: (label) => `${label}: only https:// is supported.`,
@@ -166,16 +166,17 @@ var LIB_TEXT = {
     httpsRemote: (label) => `${label}: use https:// for addresses that are not local (the API key is never sent as plain text). Local addresses: localhost, 127.0.0.1, [::1].`,
     keyExpired: "Your API key has expired (keys are valid for one year). Create a new key in the dashboard under Settings \u2192 API keys and update the `ACCESSFY_API_KEY` secret.",
     keyInvalid: "The API key is not valid: it may be mistyped, revoked or expired (keys are valid for one year). Create a new key in the dashboard under Settings \u2192 API keys and update the `ACCESSFY_API_KEY` secret.",
-    aaaPlan: "WCAG level AAA is not included in your plan (it needs the Team plan or above). Use `level: AA`, or upgrade at https://accessfy.ai/pricing.",
-    ciPlan: "Your plan does not include CI checks (they need the Team plan or above). Upgrade at https://accessfy.ai/pricing.",
+    aaaPlan: "WCAG level AAA is not included in your plan (it needs the Pro plan or above). Use `level: AA`, or upgrade at https://accessfy.ai/pricing.",
+    ciPlan: "Your plan does not include CI checks (they need the Pro plan or above). Upgrade at https://accessfy.ai/pricing.",
     notVerified: (host) => `This site${host ? ` (${host})` : ""} is not verified in your accessfy.ai account. Add the site in the dashboard and verify that you own it.`,
     readOnly: "Your account is read-only because a payment is due, so new scans are paused. Complete the payment in the dashboard under Billing.",
     forbidden: "You are not allowed to do this. The owner of this API key may not have access to this resource; check the key's account.",
     edgeBlocked: "Access was refused before the request reached accessfy.ai (no accessfy.ai error code in the response): a firewall or CDN may be blocking the runner. Check the runner's IP address and your firewall rules.",
     scope: "This API key does not have the `audit:ci` scope. Create a key with the `audit:ci` scope in the dashboard under Settings \u2192 API keys.",
     quota: "Your monthly scan allowance is used up. Upgrade at https://accessfy.ai/pricing or wait until it renews.",
+    runPages: (limit) => `${limit !== null ? `Your plan scans at most ${limit} ${limit === 1 ? "page" : "pages"} per CI run` : "Your plan's page limit per CI run is reached"}. The remaining pages were not scanned and were not taken from your monthly allowance. Lower \`max-pages\`, or upgrade at https://accessfy.ai/pricing.`,
     rate: (ra) => `Too many requests right now.${ra ? ` Wait ${ra} ${ra === "1" ? "second" : "seconds"} and try again.` : " Wait a minute and try again."}`,
-    engineOff: "The accessfy.ai audit engine is switched off on this server. Try again later; if it keeps happening, contact info@accessfy.ai.",
+    engineOff: "The Accessfy audit engine is switched off on this server. Try again later; if it keeps happening, contact info@accessfy.ai.",
     unavailable: (ra) => `accessfy.ai is temporarily unavailable.${ra ? ` Wait ${ra} ${ra === "1" ? "second" : "seconds"} and try again.` : " Try again in a few minutes."}`,
     generic: "accessfy.ai could not complete the request. Check the inputs and try again; if it keeps happening, contact info@accessfy.ai.",
     inputRejected: (code) => `accessfy.ai rejected the request (${code}). Check the action inputs and try again.`
@@ -191,7 +192,7 @@ var LIB_TEXT = {
     gateCritical: (n) => `${n} kritik ihlal`,
     gateRejected: (why) => `Sunucu ge\xE7ti dedi ama yerel kap\u0131 reddetti: ${why}`,
     capNote: "\n\n> \xD6zet GitHub s\u0131n\u0131r\u0131 (1 MiB) nedeniyle k\u0131salt\u0131ld\u0131; tam sonu\xE7lar accessfy.ai dashboard'unda.",
-    title: (ok, level) => `## ${ok ? "\u2705" : "\u274C"} accessfy.ai eri\u015Filebilirlik kap\u0131s\u0131 \u2014 WCAG 2.2 ${level}`,
+    title: (ok, level) => `## ${ok ? "\u2705" : "\u274C"} Accessfy eri\u015Filebilirlik kap\u0131s\u0131 \u2014 WCAG 2.2 ${level}`,
     threshold: (th) => `Ge\xE7me e\u015Fi\u011Fi: **${th}/100**`,
     watchLive: "Dashboard'da canl\u0131 izle",
     tableHead: "| URL | Skor | Sonu\xE7 | Kesin ihlal (kap\u0131) | Kritik | Toplam bulgu (sezgisel dahil) |",
@@ -206,10 +207,10 @@ var LIB_TEXT = {
     localGate: "### Yerel kap\u0131 savunmas\u0131",
     scanErrors: "### Tarama hatalar\u0131",
     footer: '_Kap\u0131 karar\u0131 yaln\u0131zca kesin (otomatik, deterministik) ihlallerle verilir. "Toplam bulgu" sezgisel kurallar\u0131 da i\xE7erir ve accessfy.ai dashboard raporundaki say\u0131yla ayn\u0131d\u0131r. Her tarama tek sayfad\u0131r; canl\u0131 sitelerde dinamik i\xE7erik (slider, lazy-load) skoru taramadan taramaya birka\xE7 puan oynatabilir. 0 bulgu WCAG uyumu demek de\u011Fildir._',
-    annScanError: "accessfy.ai: tarama hatas\u0131",
-    annCritical: "accessfy.ai: kritik ihlal",
-    annBelow: "accessfy.ai: e\u015Fik alt\u0131nda",
-    annPassed: "accessfy.ai: ge\xE7ti",
+    annScanError: "Accessfy: tarama hatas\u0131",
+    annCritical: "Accessfy: kritik ihlal",
+    annBelow: "Accessfy: e\u015Fik alt\u0131nda",
+    annPassed: "Accessfy: ge\xE7ti",
     annMore: (n) => ` (+${n} URL daha bu seviyede; ek a\xE7\u0131klama s\u0131n\u0131r\u0131 nedeniyle i\u015F \xF6zetine bak\u0131n)`,
     badUrl: (label) => `${label} ge\xE7erli bir adres de\u011Fil. https://app.accessfy.ai gibi tam bir adres verin.`,
     onlyHttps: (label) => `${label}: yaln\u0131zca https:// desteklenir.`,
@@ -217,16 +218,17 @@ var LIB_TEXT = {
     httpsRemote: (label) => `${label}: yerel olmayan adreslerde https:// zorunludur (API anahtar\u0131 a\xE7\u0131k metin g\xF6nderilmez). Yerel adres: localhost, 127.0.0.1, [::1].`,
     keyExpired: "API anahtar\u0131n\u0131z\u0131n s\xFCresi dolmu\u015F (anahtarlar 1 y\u0131l ge\xE7erli). Panel \u2192 Ayarlar \u2192 API anahtarlar\u0131 b\xF6l\xFCm\xFCnden yeni anahtar olu\u015Fturup `ACCESSFY_API_KEY` s\u0131rr\u0131n\u0131 g\xFCncelleyin.",
     keyInvalid: "API anahtar\u0131 ge\xE7ersiz, iptal edilmi\u015F ya da s\xFCresi dolmu\u015F (anahtarlar 1 y\u0131l ge\xE7erli). Panel \u2192 Ayarlar \u2192 API anahtarlar\u0131 b\xF6l\xFCm\xFCnden yeni anahtar olu\u015Fturup `ACCESSFY_API_KEY` s\u0131rr\u0131n\u0131 g\xFCncelleyin.",
-    aaaPlan: "WCAG AAA seviyesi plan\u0131n\u0131zda yok (Team ve \xFCzeri gerekir). `level: AA` kullan\u0131n ya da https://accessfy.ai/pricing adresinden y\xFCkseltin.",
-    ciPlan: "Plan\u0131n\u0131z CI kap\u0131s\u0131n\u0131 i\xE7ermiyor (Team ve \xFCzeri gerekir). https://accessfy.ai/pricing adresinden y\xFCkseltin.",
+    aaaPlan: "WCAG AAA seviyesi plan\u0131n\u0131zda yok (Pro ve \xFCzeri gerekir). `level: AA` kullan\u0131n ya da https://accessfy.ai/pricing adresinden y\xFCkseltin.",
+    ciPlan: "Plan\u0131n\u0131z CI kap\u0131s\u0131n\u0131 i\xE7ermiyor (Pro ve \xFCzeri gerekir). https://accessfy.ai/pricing adresinden y\xFCkseltin.",
     notVerified: (host) => `Bu site${host ? ` (${host})` : ""} hesab\u0131n\u0131zda do\u011Frulanmam\u0131\u015F. Panelde siteyi ekleyip sahipli\u011Fini do\u011Frulay\u0131n.`,
     readOnly: "Hesap ask\u0131da ve salt okunur kipte; yeni taramalar durdu. Panel \u2192 Faturalama b\xF6l\xFCm\xFCnden \xF6demeyi tamamlay\u0131n.",
     forbidden: "Bu i\u015Flem i\xE7in yetkiniz yok. Anahtar\u0131n sahibi bu kayna\u011Fa eri\u015Femiyor olabilir; anahtar\u0131n hesab\u0131n\u0131 denetleyin.",
     edgeBlocked: "Eri\u015Fim, istek accessfy.ai'ye ula\u015Fmadan reddedildi (yan\u0131tta accessfy.ai hata kodu yok): bir g\xFCvenlik duvar\u0131 ya da CDN \xE7al\u0131\u015Ft\u0131r\u0131c\u0131y\u0131 engelliyor olabilir. \xC7al\u0131\u015Ft\u0131r\u0131c\u0131 IP'sini ve g\xFCvenlik duvar\u0131 kurallar\u0131n\u0131 denetleyin.",
     scope: "Bu API anahtar\u0131n\u0131n `audit:ci` kapsam\u0131 yok. Panel \u2192 Ayarlar \u2192 API anahtarlar\u0131 b\xF6l\xFCm\xFCnden `audit:ci` kapsaml\u0131 bir anahtar olu\u015Fturun.",
     quota: "Ayl\u0131k tarama kotan\u0131z doldu. https://accessfy.ai/pricing adresinden y\xFCkseltin ya da kotan\u0131n yenilenmesini bekleyin.",
+    runPages: (limit) => `${limit !== null ? `Plan\u0131n\u0131z CI ko\u015Fusu ba\u015F\u0131na en \xE7ok ${limit} sayfa tarar` : "Plan\u0131n\u0131z\u0131n ko\u015Fu ba\u015F\u0131na sayfa s\u0131n\u0131r\u0131 doldu"}. Kalan sayfalar taranmad\u0131 ve ayl\u0131k hakk\u0131n\u0131zdan d\xFC\u015F\xFClmedi. \`max-pages\` de\u011Ferini d\xFC\u015F\xFCr\xFCn ya da https://accessfy.ai/pricing adresinden y\xFCkseltin.`,
     rate: (ra) => `\u015Eu an \xE7ok fazla istek var.${ra ? ` ${ra} saniye bekleyip yeniden deneyin.` : " Bir dakika bekleyip yeniden deneyin."}`,
-    engineOff: "accessfy.ai denetim motoru bu sunucuda kapal\u0131. Daha sonra yeniden deneyin; s\xFCrerse info@accessfy.ai adresine yaz\u0131n.",
+    engineOff: "Accessfy denetim motoru bu sunucuda kapal\u0131. Daha sonra yeniden deneyin; s\xFCrerse info@accessfy.ai adresine yaz\u0131n.",
     unavailable: (ra) => `accessfy.ai ge\xE7ici olarak kullan\u0131lam\u0131yor.${ra ? ` ${ra} saniye bekleyip yeniden deneyin.` : " Birka\xE7 dakika sonra yeniden deneyin."}`,
     generic: "accessfy.ai iste\u011Fi tamamlayamad\u0131. Girdileri denetleyip yeniden deneyin; s\xFCrerse info@accessfy.ai adresine yaz\u0131n.",
     inputRejected: (code) => `accessfy.ai iste\u011Fi reddetti (${code}). Action girdilerini denetleyip yeniden deneyin.`
@@ -242,7 +244,7 @@ var LIB_TEXT = {
     gateCritical: (n) => `${n} ${n === 1 ? "kritieke overtreding" : "kritieke overtredingen"}`,
     gateRejected: (why) => `De server meldde geslaagd, maar de lokale poort wees het af: ${why}`,
     capNote: "\n\n> De samenvatting is ingekort vanwege de GitHub-limiet (1 MiB); de volledige resultaten staan in het accessfy.ai-dashboard.",
-    title: (ok, level) => `## ${ok ? "\u2705" : "\u274C"} accessfy.ai-toegankelijkheidspoort \u2014 WCAG 2.2 ${level}`,
+    title: (ok, level) => `## ${ok ? "\u2705" : "\u274C"} Accessfy-toegankelijkheidspoort \u2014 WCAG 2.2 ${level}`,
     threshold: (th) => `Minimale score: **${th}/100**`,
     watchLive: "Live bekijken in het dashboard",
     tableHead: "| URL | Score | Resultaat | Zekere overtredingen (poort) | Kritiek | Totaal bevindingen (inclusief heuristieken) |",
@@ -257,10 +259,10 @@ var LIB_TEXT = {
     localGate: "### Lokale poortcontrole",
     scanErrors: "### Scanfouten",
     footer: '_De poort beslist alleen op basis van zekere (geautomatiseerde, deterministische) overtredingen. "Totaal bevindingen" omvat ook heuristische regels en komt overeen met het accessfy.ai-dashboardrapport. Elke scan is \xE9\xE9n pagina; op live sites kan dynamische inhoud (sliders, lazy loading) de score tussen scans met een paar punten laten verschuiven. 0 bevindingen betekent niet dat de pagina voldoet._',
-    annScanError: "accessfy.ai: scanfout",
-    annCritical: "accessfy.ai: kritieke overtreding",
-    annBelow: "accessfy.ai: onder de drempel",
-    annPassed: "accessfy.ai: geslaagd",
+    annScanError: "Accessfy: scanfout",
+    annCritical: "Accessfy: kritieke overtreding",
+    annBelow: "Accessfy: onder de drempel",
+    annPassed: "Accessfy: geslaagd",
     annMore: (n) => ` (+${n} ${n === 1 ? "URL" : "URL's"} meer op dit niveau; zie de jobsamenvatting, GitHub toont maximaal 10 annotaties per niveau)`,
     badUrl: (label) => `${label} is geen geldig adres. Gebruik een volledig adres zoals https://app.accessfy.ai.`,
     onlyHttps: (label) => `${label}: alleen https:// wordt ondersteund.`,
@@ -268,16 +270,17 @@ var LIB_TEXT = {
     httpsRemote: (label) => `${label}: gebruik https:// voor adressen die niet lokaal zijn (de API-sleutel wordt nooit als platte tekst verzonden). Lokale adressen: localhost, 127.0.0.1, [::1].`,
     keyExpired: "Uw API-sleutel is verlopen (sleutels zijn \xE9\xE9n jaar geldig). Maak een nieuwe sleutel aan in het dashboard onder Instellingen \u2192 API-sleutels en werk het geheim `ACCESSFY_API_KEY` bij.",
     keyInvalid: "De API-sleutel is niet geldig: hij is misschien verkeerd getypt, ingetrokken of verlopen (sleutels zijn \xE9\xE9n jaar geldig). Maak een nieuwe sleutel aan in het dashboard onder Instellingen \u2192 API-sleutels en werk het geheim `ACCESSFY_API_KEY` bij.",
-    aaaPlan: "WCAG-niveau AAA zit niet in uw abonnement (daarvoor is het Team-abonnement of hoger nodig). Gebruik `level: AA`, of upgrade via https://accessfy.ai/pricing.",
-    ciPlan: "Uw abonnement bevat geen CI-controles (daarvoor is het Team-abonnement of hoger nodig). Upgrade via https://accessfy.ai/pricing.",
+    aaaPlan: "WCAG-niveau AAA zit niet in uw abonnement (daarvoor is het Pro-abonnement of hoger nodig). Gebruik `level: AA`, of upgrade via https://accessfy.ai/pricing.",
+    ciPlan: "Uw abonnement bevat geen CI-controles (daarvoor is het Pro-abonnement of hoger nodig). Upgrade via https://accessfy.ai/pricing.",
     notVerified: (host) => `Deze site${host ? ` (${host})` : ""} is niet geverifieerd in uw accessfy.ai-account. Voeg de site toe in het dashboard en verifieer dat u de eigenaar bent.`,
     readOnly: "Uw account is alleen-lezen omdat er een betaling openstaat, dus nieuwe scans zijn gepauzeerd. Rond de betaling af in het dashboard onder Facturering.",
     forbidden: "U hebt geen toestemming om dit te doen. De eigenaar van deze API-sleutel heeft mogelijk geen toegang tot deze bron; controleer het account van de sleutel.",
-    edgeBlocked: "De toegang werd geweigerd voordat het verzoek accessfy.ai bereikte (geen accessfy.ai-foutcode in het antwoord): een firewall of CDN blokkeert mogelijk de runner. Controleer het IP-adres van de runner en uw firewallregels.",
+    edgeBlocked: "De toegang werd geweigerd voordat het verzoek accessfy.ai bereikte (geen Accessfy-foutcode in het antwoord): een firewall of CDN blokkeert mogelijk de runner. Controleer het IP-adres van de runner en uw firewallregels.",
     scope: "Deze API-sleutel heeft niet de scope `audit:ci`. Maak in het dashboard onder Instellingen \u2192 API-sleutels een sleutel aan met de scope `audit:ci`.",
     quota: "Uw maandelijkse scantegoed is op. Upgrade via https://accessfy.ai/pricing of wacht tot het wordt vernieuwd.",
+    runPages: (limit) => `${limit !== null ? `Uw abonnement scant maximaal ${limit} ${limit === 1 ? "pagina" : "pagina's"} per CI-run` : "De paginalimiet per CI-run van uw abonnement is bereikt"}. De overige pagina's zijn niet gescand en niet van uw maandtegoed afgetrokken. Verlaag \`max-pages\`, of upgrade via https://accessfy.ai/pricing.`,
     rate: (ra) => `Er zijn nu te veel verzoeken.${ra ? ` Wacht ${ra} ${ra === "1" ? "seconde" : "seconden"} en probeer het opnieuw.` : " Wacht een minuut en probeer het opnieuw."}`,
-    engineOff: "De accessfy.ai-controle-engine staat uit op deze server. Probeer het later opnieuw; blijft het gebeuren, neem dan contact op met info@accessfy.ai.",
+    engineOff: "De Accessfy-controle-engine staat uit op deze server. Probeer het later opnieuw; blijft het gebeuren, neem dan contact op met info@accessfy.ai.",
     unavailable: (ra) => `accessfy.ai is tijdelijk niet beschikbaar.${ra ? ` Wacht ${ra} ${ra === "1" ? "seconde" : "seconden"} en probeer het opnieuw.` : " Probeer het over een paar minuten opnieuw."}`,
     generic: "accessfy.ai kon het verzoek niet voltooien. Controleer de invoer en probeer het opnieuw; blijft het gebeuren, neem dan contact op met info@accessfy.ai.",
     inputRejected: (code) => `accessfy.ai heeft het verzoek geweigerd (${code}). Controleer de invoer van de action en probeer het opnieuw.`
@@ -440,7 +443,7 @@ function mergeSarif(logs) {
     version: "2.1.0",
     runs: [
       {
-        tool: { driver: { ...driverTemplate ?? { name: "accessfy.ai", informationUri: "https://accessfy.ai" }, rules } },
+        tool: { driver: { ...driverTemplate ?? { name: "Accessfy", informationUri: "https://accessfy.ai" }, rules } },
         results,
         ...Object.keys(baseIds).length ? { originalUriBaseIds: baseIds } : {}
       }
@@ -594,6 +597,7 @@ function describeHttpError(status, body, retryAfterRaw) {
   let errorText = "";
   let feature = "";
   let host = "";
+  let limit = null;
   try {
     const j = JSON.parse(body);
     if (typeof j.code === "string" && j.code !== "") code = j.code;
@@ -602,11 +606,13 @@ function describeHttpError(status, body, retryAfterRaw) {
     if (typeof j.error === "string") errorText = j.error;
     if (typeof j.feature === "string") feature = j.feature.slice(0, 40);
     if (typeof j.host === "string") host = j.host.slice(0, 253);
+    if (typeof j.limit === "number" && Number.isInteger(j.limit) && j.limit > 0 && j.limit <= 1e5) limit = j.limit;
   } catch {
   }
   const t = libText();
   if (status === 401) return code === "api_key_expired" || /expired/i.test(errorText) ? t.keyExpired : t.keyInvalid;
   if (status === 403) {
+    if (code.includes("run_page_limit")) return t.runPages(limit);
     if (code.includes("upgrade_required") && feature === "aaaLevel") return t.aaaPlan;
     if (code.includes("upgrade_required")) return t.ciPlan;
     if (code.includes("site_not_verified")) return t.notVerified(host);
@@ -1287,6 +1293,7 @@ function classifyFailure(f) {
     const ms = f.retryAfterMs ?? (fromMsg ? Number(fromMsg[1]) * 1e3 : DEFAULT_RETRY_AFTER_MS);
     return new RateLimitedError(ms, f.message);
   }
+  if (f.status === 403 && /run_page_limit/.test(text)) return new StopError("run_pages", f.message);
   if (f.status === 403 && /upgrade_required/.test(text)) return new StopError("plan", f.message);
   if (f.status === 401 || f.status === 403 && /insufficient_scope|account_read_only|kapsam|scope/i.test(text)) return new StopError("auth", f.message);
   return new Error(f.message);
@@ -1638,7 +1645,7 @@ var EXT_MESSAGES = {
   tr: {
     report_h1: "Eri\u015Filebilirlik raporu",
     report_eyebrow: "Eri\u015Filebilirlik tarama \xF6zeti",
-    report_doc_title_host: "Eri\u015Filebilirlik raporu: {host} \xB7 accessfy.ai",
+    report_doc_title_host: "Eri\u015Filebilirlik Raporu: {host} \xB7 accessfy.ai",
     report_h1_site_one: "{host} \xB7 {n} sayfa",
     report_h1_site_other: "{host} \xB7 {n} sayfa",
     report_skip: "Rapora ge\xE7",
@@ -1698,7 +1705,7 @@ var EXT_MESSAGES = {
     report_status_na: "Uygulanmad\u0131",
     report_std_pct_none: "y\xFCzde yok",
     report_sev_title: "\xD6nem da\u011F\u0131l\u0131m\u0131",
-    report_sev_total: "T\xFCm sorunlu \xF6\u011Feler",
+    report_sev_total: "T\xFCm ihlaller",
     report_issues_title: "Ba\u015Far\u0131 \xF6l\xE7\xFCt\xFCne g\xF6re sorunlar",
     report_issues_intro: "Her \xF6l\xE7\xFCt alt\u0131nda hatal\u0131 \xF6\u011Feler; g\xF6r\xFCnt\xFC, hatal\u0131 kod, d\xFCzeltme \xF6nerisi ve g\xF6r\xFCld\xFC\u011F\xFC sayfalarla listelenir.",
     report_no_errors: "Taranan sayfalarda hata bulunmad\u0131.",
@@ -1732,7 +1739,7 @@ var EXT_MESSAGES = {
     lock_count_other: "{n} kilitli",
     lock_cta_details: "T\xFCm bulgular\u0131n ayr\u0131nt\u0131s\u0131 i\xE7in paketinizi y\xFCkseltin",
     lock_cta_upgrade: "Paketleri g\xF6r",
-    lock_reason_limit: "\xDCcretsiz hesapta en \xF6nemli 5 bulgunun ayr\u0131nt\u0131s\u0131; t\xFCm bulgular Pro'da",
+    lock_reason_limit: "Hesaps\u0131z en \xF6nemli 5 bulgunun ayr\u0131nt\u0131s\u0131 g\xF6r\xFCn\xFCr; \xFCcretsiz hesapta t\xFCm bulgular",
     lock_reason_limit_paid: "T\xFCm bulgular\u0131n ayr\u0131nt\u0131s\u0131 \xFCcretli paketlerde",
     lock_reason_aaa: "AAA ayr\u0131nt\u0131s\u0131 Pro'da",
     lock_reason_summary: "T\xFCm sitenin ayr\u0131nt\u0131s\u0131 \xFCcretli paketlerde",
@@ -1779,8 +1786,8 @@ var EXT_MESSAGES = {
     tag_stopped: "Durduruldu",
     tag_failed: "Ba\u015Far\u0131s\u0131z",
     tag_complete: "Tamamland\u0131",
-    report_engine: "accessfy.ai Auditor v{v}",
-    report_engine_name: "accessfy.ai Auditor",
+    report_engine: "Accessfy Auditor v{v}",
+    report_engine_name: "Accessfy Auditor",
     report_note_disclaimer: "Otomatik denetim yaln\u0131z makinenin \xF6l\xE7ebildi\u011Fini bulur. S\u0131f\u0131r hata, sitenin WCAG'ye uydu\u011Fu anlam\u0131na gelmez; klavye, ekran okuyucu ve i\xE7erik incelemesi yine insan ister.",
     report_calm_note: "Otomatik tarama tam uyum kan\u0131t\u0131 de\u011Fildir. Klavye, ekran okuyucu ve i\xE7erik denetimi yine bir ki\u015Fi ister. \u0130ncelenecek maddeler puana kat\u0131lmaz.",
     report_facts_title: "Bu tarama",
@@ -1818,7 +1825,7 @@ var EXT_MESSAGES = {
   en: {
     report_h1: "Accessibility report",
     report_eyebrow: "Accessibility scan summary",
-    report_doc_title_host: "Accessibility report: {host} \xB7 accessfy.ai",
+    report_doc_title_host: "Accessibility Report: {host} \xB7 accessfy.ai",
     report_h1_site_one: "{host} \xB7 {n} page",
     report_h1_site_other: "{host} \xB7 {n} pages",
     report_skip: "Skip to report",
@@ -1878,7 +1885,7 @@ var EXT_MESSAGES = {
     report_status_na: "Not applicable",
     report_std_pct_none: "no percentage",
     report_sev_title: "Severity breakdown",
-    report_sev_total: "All elements with issues",
+    report_sev_total: "All violations",
     report_issues_title: "Issues by success criterion",
     report_issues_intro: "Each criterion lists the failing elements with a picture, the failing code, how to fix it and the pages where it was seen.",
     report_no_errors: "No errors found on the scanned pages.",
@@ -1912,7 +1919,7 @@ var EXT_MESSAGES = {
     lock_count_other: "{n} locked",
     lock_cta_details: "Upgrade your plan to see details for every finding",
     lock_cta_upgrade: "See plans",
-    lock_reason_limit: "A free account shows details for the 5 most important findings; every finding on Pro",
+    lock_reason_limit: "Without an account you see details for the 5 most important findings; a free account shows every finding",
     lock_reason_limit_paid: "Details for every finding are in paid plans",
     lock_reason_aaa: "AAA details are in Pro",
     lock_reason_summary: "Details for the whole site are in paid plans",
@@ -1959,8 +1966,8 @@ var EXT_MESSAGES = {
     tag_stopped: "Stopped",
     tag_failed: "Failed",
     tag_complete: "Complete",
-    report_engine: "accessfy.ai Auditor v{v}",
-    report_engine_name: "accessfy.ai Auditor",
+    report_engine: "Accessfy Auditor v{v}",
+    report_engine_name: "Accessfy Auditor",
     report_note_disclaimer: "Automated checks find only what can be measured by a machine. Zero errors does not mean the site conforms to WCAG; keyboard, screen reader and content review still need a person.",
     report_calm_note: "An automated scan is not proof of full conformance. Keyboard, screen reader and content checks still need a person. Items to review are not counted in the score.",
     report_facts_title: "This scan",
@@ -2058,7 +2065,7 @@ var EXT_MESSAGES = {
     report_status_na: "Niet van toepassing",
     report_std_pct_none: "geen percentage",
     report_sev_title: "Verdeling naar ernst",
-    report_sev_total: "Alle elementen met problemen",
+    report_sev_total: "Alle overtredingen",
     report_issues_title: "Problemen per succescriterium",
     report_issues_intro: "Per criterium staan de foute elementen met afbeelding, foute code, hoe u het oplost en de pagina's waar het voorkomt.",
     report_no_errors: "Geen fouten gevonden op de gescande pagina's.",
@@ -2092,7 +2099,7 @@ var EXT_MESSAGES = {
     lock_count_other: "{n} vergrendeld",
     lock_cta_details: "Upgrade uw abonnement voor details van alle bevindingen",
     lock_cta_upgrade: "Bekijk abonnementen",
-    lock_reason_limit: "Met een gratis account details van de 5 belangrijkste bevindingen; alle bevindingen met Pro",
+    lock_reason_limit: "Zonder account details van de 5 belangrijkste bevindingen; met een gratis account alle bevindingen",
     lock_reason_limit_paid: "Details van alle bevindingen zitten in betaalde abonnementen",
     lock_reason_aaa: "AAA-details zitten in Pro",
     lock_reason_summary: "Details voor de hele site zitten in betaalde abonnementen",
@@ -2139,8 +2146,8 @@ var EXT_MESSAGES = {
     tag_stopped: "Gestopt",
     tag_failed: "Mislukt",
     tag_complete: "Voltooid",
-    report_engine: "accessfy.ai Auditor v{v}",
-    report_engine_name: "accessfy.ai Auditor",
+    report_engine: "Accessfy Auditor v{v}",
+    report_engine_name: "Accessfy Auditor",
     report_note_disclaimer: "Automatische controles vinden alleen wat een machine kan meten. Nul fouten betekent niet dat de site aan WCAG voldoet; toetsenbord, schermlezer en inhoud vragen nog steeds een mens.",
     report_calm_note: "Een automatische scan is geen bewijs van volledige conformiteit. Toetsenbord-, schermlezer- en inhoudscontrole vragen nog steeds een mens. Te beoordelen punten tellen niet mee in de score.",
     report_facts_title: "Deze scan",
@@ -2436,7 +2443,7 @@ var EN_TABLE = {
   en: {
     /** Puan metni biçimi için dil (fmtScore). */
     lang: "en",
-    title: "accessfy.ai accessibility audit",
+    title: "Accessfy accessibility audit",
     score: "Score",
     noScore: "no score (the page could not be measured)",
     passed: "PASSED",
@@ -2474,7 +2481,8 @@ var EN_TABLE = {
     multiPageStopped: (url) => `Only the first page was scanned. See plans: ${url}`,
     quotaStopped: (n) => `Your monthly scan quota is used up. Stopped after ${n} ${plural(n, "page", "pages")}.`,
     planStopped: "Your plan does not include this. Upgrade to continue.",
-    ciPlanStopped: (url) => `CI checks need the Team plan or above; your API key's plan does not include them. See plans: ${url}`,
+    runPagesStopped: (url) => `Your plan's page limit per run is reached. The remaining pages were not scanned. Scan fewer pages (--max-pages / max-pages) or see plans: ${url}`,
+    ciPlanStopped: (url) => `CI checks need the Pro plan or above; your API key's plan does not include them. See plans: ${url}`,
     authStopped: "The API key was rejected. Remaining pages were not scanned.",
     rateWait: (s) => `Rate limited: waiting ${s}s as the server asked`,
     scanning: (i, n, url) => `Scanning ${i}/${n}: ${url}`,
@@ -2506,10 +2514,11 @@ var EN_TABLE = {
     sitemapSkipped: (n, hosts) => `Sitemap: ${n} ${plural(n, "URL was", "URLs were")} skipped because ${plural(n, "it is", "they are")} on another site or not http(s) (${hosts}). Only URLs on the sitemap's own site are scanned.`,
     sitemapRedirected: (from, to) => `Sitemap: ${from} redirected to ${to}; URLs on ${to} are scanned.`,
     maxPagesCut: (n, max) => `${n} URLs given; scanning the first ${max} (--max-pages)`,
-    outHidden: (file) => `${file}: accessfy.ai does not write to files or folders whose name starts with a dot (such as .git or .env). Choose another name.`,
+    maxPagesCapped: (configured, max) => `"maxPages": ${configured} in the settings file is above the CLI limit; at most ${max} pages are scanned`,
+    outHidden: (file) => `${file}: Accessfy does not write to files or folders whose name starts with a dot (such as .git or .env). Choose another name.`,
     liveIgnored: "--live works only for a single page without CI options or a settings file with CI fields; it was ignored for this run.",
     // PR yorumu / iş özeti
-    reportTitle: "accessfy.ai accessibility report",
+    reportTitle: "Accessfy accessibility report",
     scoreLine: "Score",
     newLabel: "New",
     fixedLabel: "Fixed",
@@ -2530,7 +2539,7 @@ var en = EN_TABLE.en;
 var TR_TABLE = {
   tr: {
     lang: "tr",
-    title: "accessfy.ai eri\u015Filebilirlik denetimi",
+    title: "Accessfy eri\u015Filebilirlik denetimi",
     score: "Puan",
     noScore: "puan yok (sayfa \xF6l\xE7\xFClemedi)",
     passed: "GE\xC7T\u0130",
@@ -2564,7 +2573,8 @@ var TR_TABLE = {
     multiPageStopped: (url) => `Yaln\u0131z ilk sayfa tarand\u0131. Planlar: ${url}`,
     quotaStopped: (n) => `Ayl\u0131k tarama kotan\u0131z doldu. ${n} sayfadan sonra durduruldu.`,
     planStopped: "Plan\u0131n\u0131z bunu i\xE7ermiyor. S\xFCrd\xFCrmek i\xE7in plan\u0131 y\xFCkseltin.",
-    ciPlanStopped: (url) => `CI denetimi Team ve \xFCzeri planlarda; API anahtar\u0131n\u0131z\u0131n plan\u0131 bunu i\xE7ermiyor. Planlar: ${url}`,
+    runPagesStopped: (url) => `Plan\u0131n\u0131z\u0131n ko\u015Fu ba\u015F\u0131na sayfa s\u0131n\u0131r\u0131 doldu. Kalan sayfalar taranmad\u0131. Daha az sayfa taray\u0131n (--max-pages / max-pages) ya da planlara bak\u0131n: ${url}`,
+    ciPlanStopped: (url) => `CI denetimi Pro ve \xFCzeri planlarda; API anahtar\u0131n\u0131z\u0131n plan\u0131 bunu i\xE7ermiyor. Planlar: ${url}`,
     authStopped: "API anahtar\u0131 reddedildi. Kalan sayfalar taranmad\u0131.",
     rateWait: (s) => `\u0130stek s\u0131n\u0131r\u0131: sunucunun istedi\u011Fi gibi ${s} sn bekleniyor`,
     scanning: (i, n, url) => `Taran\u0131yor ${i}/${n}: ${url}`,
@@ -2596,9 +2606,10 @@ var TR_TABLE = {
     sitemapSkipped: (n, hosts) => `Site haritas\u0131: ${n} adres ba\u015Fka bir sitede ya da http(s) d\u0131\u015F\u0131 oldu\u011Fu i\xE7in atland\u0131 (${hosts}). Yaln\u0131z site haritas\u0131n\u0131n kendi sitesindeki adresler taran\u0131r.`,
     sitemapRedirected: (from, to) => `Site haritas\u0131: ${from} adresi ${to} adresine y\xF6nlendirdi; ${to} \xFCzerindeki adresler taran\u0131r.`,
     maxPagesCut: (n, max) => `${n} adres verildi; ilk ${max} tanesi taranacak (--max-pages)`,
-    outHidden: (file) => `${file}: accessfy.ai ad\u0131 nokta ile ba\u015Flayan dosya ya da klas\xF6rlere (.git, .env gibi) yazmaz. Ba\u015Fka bir ad se\xE7in.`,
+    maxPagesCapped: (configured, max) => `Ayar dosyas\u0131ndaki "maxPages": ${configured}, CLI s\u0131n\u0131r\u0131n\u0131 a\u015F\u0131yor; en \xE7ok ${max} sayfa taran\u0131r`,
+    outHidden: (file) => `${file}: Accessfy ad\u0131 nokta ile ba\u015Flayan dosya ya da klas\xF6rlere (.git, .env gibi) yazmaz. Ba\u015Fka bir ad se\xE7in.`,
     liveIgnored: "--live yaln\u0131z CI se\xE7ene\u011Fi (ya da CI alanl\u0131 ayar dosyas\u0131) olmadan tek sayfada \xE7al\u0131\u015F\u0131r; bu ko\u015Fuda yok say\u0131ld\u0131.",
-    reportTitle: "accessfy.ai eri\u015Filebilirlik raporu",
+    reportTitle: "Accessfy eri\u015Filebilirlik raporu",
     scoreLine: "Puan",
     newLabel: "Yeni",
     fixedLabel: "D\xFCzelen",
@@ -2620,7 +2631,7 @@ var pluralNl = plural;
 var NL_TABLE = {
   nl: {
     lang: "nl",
-    title: "accessfy.ai-toegankelijkheidsaudit",
+    title: "Accessfy-toegankelijkheidsaudit",
     score: "Score",
     noScore: "geen score (de pagina kon niet worden gemeten)",
     passed: "GESLAAGD",
@@ -2654,7 +2665,8 @@ var NL_TABLE = {
     multiPageStopped: (url) => `Alleen de eerste pagina is gescand. Bekijk abonnementen: ${url}`,
     quotaStopped: (n) => `Uw maandelijkse scantegoed is op. Gestopt na ${n} ${pluralNl(n, "pagina", "pagina's")}.`,
     planStopped: "Uw abonnement bevat dit niet. Upgrade om verder te gaan.",
-    ciPlanStopped: (url) => `CI-controles vragen het Team-abonnement of hoger; het abonnement van uw API-sleutel bevat ze niet. Bekijk abonnementen: ${url}`,
+    runPagesStopped: (url) => `De paginalimiet per run van uw abonnement is bereikt. De overige pagina's zijn niet gescand. Scan minder pagina's (--max-pages / max-pages) of bekijk de abonnementen: ${url}`,
+    ciPlanStopped: (url) => `CI-controles vragen het Pro-abonnement of hoger; het abonnement van uw API-sleutel bevat ze niet. Bekijk abonnementen: ${url}`,
     authStopped: "De API-sleutel is geweigerd. De overige pagina's zijn niet gescand.",
     rateWait: (s) => `Aanvraaglimiet: ${s} s wachten zoals de server vroeg`,
     scanning: (i, n, url) => `Scannen ${i}/${n}: ${url}`,
@@ -2686,9 +2698,10 @@ var NL_TABLE = {
     sitemapSkipped: (n, hosts) => `Sitemap: ${n} ${pluralNl(n, "adres is", "adressen zijn")} overgeslagen omdat ${pluralNl(n, "het", "ze")} op een andere website ${pluralNl(n, "staat", "staan")} of geen http(s) ${pluralNl(n, "is", "zijn")} (${hosts}). Alleen adressen op de eigen website van de sitemap worden gescand.`,
     sitemapRedirected: (from, to) => `Sitemap: ${from} stuurde door naar ${to}; adressen op ${to} worden gescand.`,
     maxPagesCut: (n, max) => `${n} adressen opgegeven; de eerste ${max} worden gescand (--max-pages)`,
-    outHidden: (file) => `${file}: accessfy.ai schrijft niet naar bestanden of mappen waarvan de naam met een punt begint (zoals .git of .env). Kies een andere naam.`,
+    maxPagesCapped: (configured, max) => `"maxPages": ${configured} in het instellingenbestand is hoger dan de CLI-limiet; er worden maximaal ${max} pagina's gescand`,
+    outHidden: (file) => `${file}: Accessfy schrijft niet naar bestanden of mappen waarvan de naam met een punt begint (zoals .git of .env). Kies een andere naam.`,
     liveIgnored: "--live werkt alleen voor \xE9\xE9n pagina zonder CI-opties of een instellingenbestand met CI-velden; het is voor deze run genegeerd.",
-    reportTitle: "accessfy.ai-toegankelijkheidsrapport",
+    reportTitle: "Accessfy-toegankelijkheidsrapport",
     scoreLine: "Score",
     newLabel: "Nieuw",
     fixedLabel: "Opgelost",
@@ -3565,7 +3578,7 @@ var WorkspacePathError = class extends Error {
 function outside(p) {
   return new WorkspacePathError(`path must stay inside the workspace: ${p} (symbolic links that point outside the workspace are not followed)`);
 }
-var DOT_PATH_MESSAGE = "accessfy.ai does not write to files or folders whose name starts with a dot (such as .git, .github or .env). Choose a normal folder, for example accessfy-reports/.";
+var DOT_PATH_MESSAGE = "Accessfy does not write to files or folders whose name starts with a dot (such as .git, .github or .env). Choose a normal folder, for example accessfy-reports/.";
 function assertNoDotComponent(root, abs) {
   const rel = relative(root, abs);
   if (rel === "") return;
@@ -3817,6 +3830,8 @@ function stopText(t, reason, scanned, raw) {
       return t.ciPlanStopped("https://accessfy.ai/pricing");
     case "auth":
       return `${t.authStopped} ${raw}`.trim();
+    case "run_pages":
+      return raw.trim() !== "" ? raw : t.runPagesStopped("https://accessfy.ai/pricing");
   }
 }
 function insideWorkspace(cwd, p) {
@@ -3997,7 +4012,7 @@ function inside(root, p) {
 function outsideError() {
   return new LocalFileError(
     tr2(
-      { en: "The file must be inside the folder where accessfy.ai is running (the project folder). Move the file into the project, or start the tool from the folder that contains it.", tr: "Dosya accessfy.ai'nin \xE7al\u0131\u015Ft\u0131\u011F\u0131 klas\xF6r\xFCn (proje klas\xF6r\xFC) i\xE7inde olmal\u0131. Dosyay\u0131 projeye ta\u015F\u0131y\u0131n ya da arac\u0131 dosyan\u0131n bulundu\u011Fu klas\xF6rden ba\u015Flat\u0131n.", nl: "Het bestand moet in de map staan waarin accessfy.ai draait (de projectmap). Verplaats het bestand naar het project, of start de tool vanuit de map waarin het staat." }
+      { en: "The file must be inside the folder where Accessfy is running (the project folder). Move the file into the project, or start the tool from the folder that contains it.", tr: "Dosya Accessfy'\u0131n \xE7al\u0131\u015Ft\u0131\u011F\u0131 klas\xF6r\xFCn (proje klas\xF6r\xFC) i\xE7inde olmal\u0131. Dosyay\u0131 projeye ta\u015F\u0131y\u0131n ya da arac\u0131 dosyan\u0131n bulundu\u011Fu klas\xF6rden ba\u015Flat\u0131n.", nl: "Het bestand moet in de map staan waarin Accessfy draait (de projectmap). Verplaats het bestand naar het project, of start de tool vanuit de map waarin het staat." }
     ),
     "outside_workspace"
   );
@@ -4009,9 +4024,9 @@ function hiddenComponent(root, p) {
 function hiddenError() {
   return new LocalFileError(
     tr2({
-      en: "accessfy.ai does not write to files or folders whose name starts with a dot (such as .git, .github or .env). Choose a normal folder, for example accessfy-reports/.",
-      tr: "accessfy.ai ad\u0131 nokta ile ba\u015Flayan dosya ya da klas\xF6rlere (.git, .github, .env gibi) yazmaz. Normal bir klas\xF6r se\xE7in, \xF6r. accessfy-reports/.",
-      nl: "accessfy.ai schrijft niet naar bestanden of mappen waarvan de naam met een punt begint (zoals .git, .github of .env). Kies een gewone map, bijvoorbeeld accessfy-reports/."
+      en: "Accessfy does not write to files or folders whose name starts with a dot (such as .git, .github or .env). Choose a normal folder, for example accessfy-reports/.",
+      tr: "Accessfy ad\u0131 nokta ile ba\u015Flayan dosya ya da klas\xF6rlere (.git, .github, .env gibi) yazmaz. Normal bir klas\xF6r se\xE7in, \xF6r. accessfy-reports/.",
+      nl: "Accessfy schrijft niet naar bestanden of mappen waarvan de naam met een punt begint (zoals .git, .github of .env). Kies een gewone map, bijvoorbeeld accessfy-reports/."
     }),
     "hidden_path"
   );
@@ -4024,9 +4039,9 @@ function extensionError(exts) {
   const list = exts.join(", ");
   return new LocalFileError(
     tr2({
-      en: `The file name must end with ${list} for this format. Choose a matching name, or give a folder and accessfy.ai names the file.`,
-      tr: `Bu bi\xE7imde dosya ad\u0131 ${list} ile bitmeli. Uygun bir ad se\xE7in ya da bir klas\xF6r verin, ad\u0131 accessfy.ai koysun.`,
-      nl: `Voor deze indeling moet de bestandsnaam eindigen op ${list}. Kies een passende naam, of geef een map op, dan geeft accessfy.ai het bestand een naam.`
+      en: `The file name must end with ${list} for this format. Choose a matching name, or give a folder and Accessfy names the file.`,
+      tr: `Bu bi\xE7imde dosya ad\u0131 ${list} ile bitmeli. Uygun bir ad se\xE7in ya da bir klas\xF6r verin, ad\u0131 Accessfy koysun.`,
+      nl: `Voor deze indeling moet de bestandsnaam eindigen op ${list}. Kies een passende naam, of geef een map op, dan geeft Accessfy het bestand een naam.`
     }),
     "bad_extension"
   );
@@ -4100,14 +4115,14 @@ async function checkWritableTarget(target, root, opts = {}) {
   for (let n = 2; ; n++) {
     const st = await fs2.lstat(final).catch(() => null);
     if (st?.isSymbolicLink()) {
-      throw new LocalFileError(tr2({ en: "The output path is a symbolic link; accessfy.ai does not write through links. Choose another file name.", tr: "\xC7\u0131kt\u0131 yolu bir sembolik ba\u011F; accessfy.ai ba\u011F \xFCzerinden yazmaz. Ba\u015Fka bir dosya ad\u0131 se\xE7in.", nl: "Het uitvoerpad is een symbolische koppeling; accessfy.ai schrijft niet via koppelingen. Kies een andere bestandsnaam." }), "symlink");
+      throw new LocalFileError(tr2({ en: "The output path is a symbolic link; Accessfy does not write through links. Choose another file name.", tr: "\xC7\u0131kt\u0131 yolu bir sembolik ba\u011F; Accessfy ba\u011F \xFCzerinden yazmaz. Ba\u015Fka bir dosya ad\u0131 se\xE7in.", nl: "Het uitvoerpad is een symbolische koppeling; Accessfy schrijft niet via koppelingen. Kies een andere bestandsnaam." }), "symlink");
     }
     if (st && !st.isFile()) throw new LocalFileError(tr2({ en: "The output path is not a file. Choose a file name or a folder.", tr: "\xC7\u0131kt\u0131 yolu bir dosya de\u011Fil. Bir dosya ad\u0131 ya da klas\xF6r se\xE7in.", nl: "Het uitvoerpad is geen bestand. Kies een bestandsnaam of een map." }), "not_a_file");
     if (!st) return final;
     if (opts.overwrite) {
       if ((st.mode & 73) !== 0) {
         throw new LocalFileError(
-          tr2({ en: `The file ${basename2(final)} can be run as a program, so accessfy.ai does not replace it. Choose another name.`, tr: `${basename2(final)} dosyas\u0131 program olarak \xE7al\u0131\u015Ft\u0131r\u0131labiliyor; accessfy.ai \xFCzerine yazmaz. Ba\u015Fka bir ad se\xE7in.`, nl: `Het bestand ${basename2(final)} kan als programma worden uitgevoerd, dus accessfy.ai vervangt het niet. Kies een andere naam.` }),
+          tr2({ en: `The file ${basename2(final)} can be run as a program, so Accessfy does not replace it. Choose another name.`, tr: `${basename2(final)} dosyas\u0131 program olarak \xE7al\u0131\u015Ft\u0131r\u0131labiliyor; Accessfy \xFCzerine yazmaz. Ba\u015Fka bir ad se\xE7in.`, nl: `Het bestand ${basename2(final)} kan als programma worden uitgevoerd, dus Accessfy vervangt het niet. Kies een andere naam.` }),
           "executable"
         );
       }
@@ -4197,7 +4212,7 @@ var TEXT = {
 var ZERO_FINDINGS_NOTE2 = TEXT.en.zero;
 
 // ../mcp-server/src/version.ts
-var VERSION = "0.2.0";
+var VERSION = "0.2.1";
 
 // ../mcp-server/src/vendor/report-kit/fixes.ts
 var HOWTO_URLS = {
@@ -4966,7 +4981,7 @@ function pct(tr3, n) {
 }
 function head(tr3, m) {
   const meta = [tr3.dateTime(m.finishedAt), standardLabel(tr3, m.standard, m.gateLevel), m.device ? deviceLabel(tr3, m.device) : "", engineLabel(tr3, m.engineVersion)].filter(Boolean).map(esc2).join(" \xB7 ");
-  return `<header class="top"><img src="${LOGO_DATA_URI}" alt="accessfy.ai" width="56" height="56">
+  return `<header class="top"><img src="${LOGO_DATA_URI}" alt="Accessfy" width="56" height="56">
 <div><p class="eyebrow">${esc2(tr3.t("report_eyebrow"))}</p><h1>${esc2(tr3.t("report_h1"))}</h1>
 <p class="site">${esc2(tr3.tp("report_h1_site", m.pages, { host: m.site.host }))}</p><p class="meta">${meta}</p></div></header>`;
 }
@@ -5126,7 +5141,7 @@ function foot(tr3, m) {
 function page(tr3, m, body) {
   return `<!doctype html>
 <html lang="${tr3.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="generator" content="accessfy.ai report-kit">
+<meta name="color-scheme" content="light"><meta name="generator" content="Accessfy report-kit">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
 <title>${esc2(tr3.t("report_doc_title_host", { host: m.site.host }))}</title><style>${CSS}</style></head>
 <body><a class="skip" href="#rapor">${esc2(tr3.t("report_skip"))}</a><div class="wrap">${head(tr3, m)}<main id="rapor" tabindex="-1">${body}</main>${foot(tr3, m)}</div></body></html>
@@ -5364,7 +5379,7 @@ function baseLog(m, opts, mode) {
     version: "2.1.0",
     runs: [
       {
-        tool: { driver: { name: "accessfy.ai", informationUri: "https://accessfy.ai", ...opts.toolVersion ? { version: opts.toolVersion } : {}, rules: [] } },
+        tool: { driver: { name: "Accessfy", informationUri: "https://accessfy.ai", ...opts.toolVersion ? { version: opts.toolVersion } : {}, rules: [] } },
         results: [],
         properties: {
           accessfy: {
@@ -5733,7 +5748,7 @@ function reportLines(r) {
 }
 
 // src/advanced/kit-reports.ts
-var ACTION_VERSION = "1.1.0";
+var ACTION_VERSION = "1.1.1";
 function parseActionReportFormats(raw, lang) {
   if (!raw) return [];
   const pop = pushLang(lang);
@@ -7424,7 +7439,7 @@ var MAX_BODY_CHARS = 6e4;
 var SEVERITY_LABEL = { critical: "Critical", serious: "Serious", moderate: "Moderate", minor: "Minor" };
 var SEVERITY_RANK = { critical: 0, serious: 1, moderate: 2, minor: 3 };
 var REASON_TEXT = {
-  no_fix: "accessfy.ai has no automatic fix for this rule.",
+  no_fix: "Accessfy has no automatic fix for this rule.",
   no_element: "The scanned element was not recorded, so the source could not be matched.",
   not_found: "The element was not found in this repository's source files.",
   ambiguous: "The element matches more than one place; pick the right one.",
@@ -7462,7 +7477,7 @@ function where(o) {
 }
 function fixPrTitle(outcomes) {
   const n = outcomes.filter((o) => o.status === "applied").length;
-  return `Accessibility: fix ${n} issue${n === 1 ? "" : "s"} found by accessfy.ai`;
+  return `Accessibility: fix ${n} issue${n === 1 ? "" : "s"} found by Accessfy`;
 }
 function fixPrBody(outcomes, ctx) {
   const applied = outcomes.filter((o) => o.status === "applied").sort(bySeverity);
@@ -7472,7 +7487,7 @@ function fixPrBody(outcomes, ctx) {
   const lines = [logoMarkdown(), "", "## Accessibility fixes", ""];
   const pageList = ctx.pages.slice(0, 5).map((p) => `\`${p.replace(/`/g, "'")}\``).join(", ") + (ctx.pages.length > 5 ? ` and ${ctx.pages.length - 5} more` : "");
   lines.push(
-    `accessfy.ai checked ${pageList || "your pages"} and prepared fixes with accessfy.ai Code Fix. **${applied.length} applied** in this branch, **${manual.length} need a person**${noFix ? `, ${noFix} have no automatic fix` : ""}.`,
+    `Accessfy checked ${pageList || "your pages"} and prepared fixes with Accessfy Code Fix. **${applied.length} applied** in this branch, **${manual.length} need a person**${noFix ? `, ${noFix} have no automatic fix` : ""}.`,
     ""
   );
   if (applied.length) {
@@ -7499,8 +7514,8 @@ function fixPrBody(outcomes, ctx) {
   lines.push(
     "### Before you merge",
     "",
-    "- Review every change. Fixes marked **(AI)** were drafted by AI and checked by accessfy.ai; read them like any other code.",
-    "- accessfy.ai checks this pull request again and posts the result as a comment.",
+    "- Review every change. Fixes marked **(AI)** were drafted by AI and checked by Accessfy; read them like any other code.",
+    "- Accessfy checks this pull request again and posts the result as a comment.",
     "- Automated checks find only part of WCAG problems; keyboard and screen reader checks still need a person.",
     "",
     ...ctx.auditIds.length ? [`Audit: ${ctx.auditIds.slice(0, 3).map((id) => `[${id}](${dash}/audits/${encodeURIComponent(id)})`).join(", ")}`, ""] : [],
@@ -7519,7 +7534,7 @@ function score(v) {
   return typeof v === "number" && Number.isFinite(v) ? (Math.round(v * 10) / 10).toString() : "\u2014";
 }
 function recheckComment(pages, opts) {
-  const lines = [logoMarkdown(), "", "### accessfy.ai recheck", ""];
+  const lines = [logoMarkdown(), "", "### Accessfy recheck", ""];
   if (opts.note) lines.push(cell2(opts.note, 400), "");
   lines.push("| Page | Score before | Score after | Violations before | Violations after |", "|---|---:|---:|---:|---:|");
   for (const p of pages) {
@@ -7534,7 +7549,7 @@ function recheckComment(pages, opts) {
   }
   lines.push(
     "",
-    `${opts.applied !== void 0 ? `${opts.applied} fix${opts.applied === 1 ? "" : "es"} applied in this branch. ` : ""}Scores are counted the same way as in the accessfy.ai Chrome extension.`
+    `${opts.applied !== void 0 ? `${opts.applied} fix${opts.applied === 1 ? "" : "es"} applied in this branch. ` : ""}Scores are counted the same way as in the Accessfy Chrome extension.`
   );
   return lines.join("\n");
 }
@@ -7562,7 +7577,7 @@ var ID_RE = /^[A-Za-z0-9_-]{1,128}$/;
 function explain2(status, what) {
   if (status === 401) return new FixPanelError(`accessfy.ai did not accept the API key (${what}). Check ACCESSFY_API_KEY: it needs the audit:ci scope.`, "auth");
   if (status === 402 || status === 403) {
-    return new FixPanelError(`Fix pull requests use accessfy.ai Code Fix, which needs the Team plan or higher and an API key with the audit:ci scope (${what}). See https://accessfy.ai/pricing.`, "plan");
+    return new FixPanelError(`Fix pull requests use Accessfy Code Fix, which needs the Team plan or higher and an API key with the audit:ci scope (${what}). See https://accessfy.ai/pricing.`, "plan");
   }
   if (status === 404) return new FixPanelError(`The audit was not found in your accessfy.ai account (${what}). Scan the page again and use the new audit.`, "not_found");
   if (status === 429) return new FixPanelError(`Too many fix requests right now (${what}). Wait a few minutes and try again.`, "rate_limited");
@@ -7666,7 +7681,7 @@ var FIX_BRANCH_PREFIX = "accessfy/fix-";
 var FIX_PR_DISABLED_TEXT = {
   fork: "Fix pull requests are off for pull requests from forks: the fork's code must not run with a token that can write to this repository.",
   "untrusted-event": "Fix pull requests are off for pull_request_target: that event runs with write access for code you have not reviewed.",
-  "fix-branch": "This run is on an accessfy.ai fix branch, so no new fix pull request is opened.",
+  "fix-branch": "This run is on an Accessfy fix branch, so no new fix pull request is opened.",
   "no-token": "Fix pull requests need `github-token` with `contents: write` and `pull-requests: write`.",
   "no-repo": "The repository could not be read from the environment (GITHUB_REPOSITORY).",
   "unsupported-event": "Fix pull requests run on push, pull_request and workflow_dispatch events."
@@ -7758,7 +7773,7 @@ async function runActionFixPr(input2, deps) {
     if (!upd.ok) throw ghError(upd.status, "update the fix branch");
   } else if (!ref.ok) throw ghError(ref.status, "create the fix branch");
   const title = fixPrTitle(outcomes);
-  const body = fixPrBody(outcomes, { pages: input2.pages.map((p) => p.url), auditIds, dashboardUrl: input2.dashboardUrl, via: "the accessfy.ai GitHub Action" });
+  const body = fixPrBody(outcomes, { pages: input2.pages.map((p) => p.url), auditIds, dashboardUrl: input2.dashboardUrl, via: "the Accessfy GitHub Action" });
   const owner = deps.github.repo.split("/")[0];
   const list = await gh(deps.github, f, sleep, "GET", `/repos/${deps.github.repo}/pulls?head=${encodeURIComponent(`${owner}:${branch}`)}&state=open`);
   const open = list.ok ? await json(list) : [];
@@ -7781,7 +7796,7 @@ async function runActionFixPr(input2, deps) {
   }
   const before = new Map(input2.pages.map((p) => [p.url, { score: p.score, violations: p.violations }]));
   let pages = input2.pages.map((p) => ({ url: p.url, before: before.get(p.url) ?? null, after: null }));
-  let note = "Waiting for a preview deployment of this branch. accessfy.ai checks it again when the deployment is ready (Vercel, Netlify or any deployment that reports to GitHub) and updates this comment.";
+  let note = "Waiting for a preview deployment of this branch. Accessfy checks it again when the deployment is ready (Vercel, Netlify or any deployment that reports to GitHub) and updates this comment.";
   if (deps.recheck) {
     const after = await deps.recheck(input2.pages.map((p) => p.url));
     pages = after.map((a) => ({ ...a, before: before.get(a.url) ?? a.before }));
@@ -7906,7 +7921,7 @@ function previewComment(target, pages, opts) {
   }
   lines.push(
     "",
-    "Scores and counts are the same as in the accessfy.ai Chrome extension. Automated checks find only part of WCAG problems; keyboard and screen reader checks still need a person."
+    "Scores and counts are the same as in the Accessfy Chrome extension. Automated checks find only part of WCAG problems; keyboard and screen reader checks still need a person."
   );
   if (opts.jobUrl) lines.push("", `[Full report in the job summary](${opts.jobUrl})`);
   return lines.join("\n");
@@ -8010,6 +8025,7 @@ function readableErrorCode(parsed, text) {
   if (typeof code === "string" && code !== "") return readableCodeMessage(code) ?? safeCode(code);
   return text.trim() === "" ? "" : tr2({ en: "(the response was not JSON)", tr: "(yan\u0131t JSON de\u011Fil)", nl: "(het antwoord was geen JSON)" });
 }
+var CI_RUN_ID_RE = /^[A-Za-z0-9._:-]{1,64}$/;
 var EngineError = class extends Error {
   constructor(message, status, code = "failed") {
     super(maskSecrets(message));
@@ -8174,7 +8190,7 @@ var EngineClient = class _EngineClient {
       fail_on_critical: opts.fail_on_critical ?? true,
       include_sarif: opts.include_sarif ?? false
     };
-    if (!this.engineExplicit) return this.ciScanViaPanel(body);
+    if (!this.engineExplicit) return this.ciScanViaPanel(body, opts.runId);
     return this.json(
       "POST",
       "/api/v1/ci/scan",
@@ -8185,11 +8201,13 @@ var EngineClient = class _EngineClient {
     );
   }
   /** Panel CI ucu: yanıt motor zarfıdır (`{success, data}`); başarısız tarama da `exit_code:1` ile gelir ve kabul edilir. */
-  async ciScanViaPanel(body) {
+  async ciScanViaPanel(body, runId) {
+    const headers = { "Idempotency-Key": randomUUID() };
+    if (runId !== void 0 && CI_RUN_ID_RE.test(runId)) headers["X-CI-Run-Id"] = runId;
     return this.panel("POST", "/api/audit/ci", body, void 0, {
       scope: "audit:ci",
       acceptUnsuccessfulEnvelope: true,
-      headers: { "Idempotency-Key": randomUUID() }
+      headers
     });
   }
   // ─────────────────────────── köprü (best-effort) ───────────────────────────
@@ -8391,6 +8409,18 @@ var EngineClient = class _EngineClient {
             )
           };
         }
+        if (has("run_page_limit")) {
+          const lim = parsed?.limit;
+          const n = typeof lim === "number" && Number.isInteger(lim) && lim > 0 && lim <= 1e5 ? lim : null;
+          return {
+            code: "run_page_limit",
+            message: tr2({
+              en: `${n !== null ? `Your plan scans at most ${n} ${n === 1 ? "page" : "pages"} per CI run` : "Your plan's page limit per CI run is reached"}. The remaining pages were not scanned and were not taken from your monthly allowance. Scan fewer pages with --max-pages, or upgrade at https://accessfy.ai/pricing.`,
+              tr: `${n !== null ? `Plan\u0131n\u0131z CI ko\u015Fusu ba\u015F\u0131na en \xE7ok ${n} sayfa tarar` : "Plan\u0131n\u0131z\u0131n ko\u015Fu ba\u015F\u0131na sayfa s\u0131n\u0131r\u0131 doldu"}. Kalan sayfalar taranmad\u0131 ve ayl\u0131k hakk\u0131n\u0131zdan d\xFC\u015F\xFClmedi. --max-pages ile daha az sayfa taray\u0131n ya da https://accessfy.ai/pricing adresinden plan\u0131n\u0131z\u0131 y\xFCkseltin.`,
+              nl: `${n !== null ? `Uw abonnement scant maximaal ${n} ${n === 1 ? "pagina" : "pagina's"} per CI-run` : "De paginalimiet per CI-run van uw abonnement is bereikt"}. De overige pagina's zijn niet gescand en niet van uw maandtegoed afgetrokken. Scan minder pagina's met --max-pages, of upgrade via https://accessfy.ai/pricing.`
+            })
+          };
+        }
         if (has("upgrade_required")) {
           return {
             code: "upgrade_required",
@@ -8427,7 +8457,7 @@ var EngineClient = class _EngineClient {
           return {
             code: "edge_blocked",
             message: tr2(
-              { en: "Access was blocked before reaching accessfy.ai (for example by a firewall or proxy). Check your network or firewall rules and try again.", tr: "Eri\u015Fim accessfy.ai'ye ula\u015Fmadan engellendi (\xF6r. bir g\xFCvenlik duvar\u0131 ya da vekil sunucu). A\u011F\u0131n\u0131z\u0131 ya da g\xFCvenlik duvar\u0131 kurallar\u0131n\u0131 denetleyip yeniden deneyin.", nl: "De toegang is geblokkeerd voordat accessfy.ai werd bereikt (bijvoorbeeld door een firewall of proxy). Controleer uw netwerk- of firewallregels en probeer het opnieuw." }
+              { en: "Access was blocked before reaching Accessfy (for example by a firewall or proxy). Check your network or firewall rules and try again.", tr: "Eri\u015Fim accessfy.ai'ye ula\u015Fmadan engellendi (\xF6r. bir g\xFCvenlik duvar\u0131 ya da vekil sunucu). A\u011F\u0131n\u0131z\u0131 ya da g\xFCvenlik duvar\u0131 kurallar\u0131n\u0131 denetleyip yeniden deneyin.", nl: "De toegang is geblokkeerd voordat accessfy.ai werd bereikt (bijvoorbeeld door een firewall of proxy). Controleer uw netwerk- of firewallregels en probeer het opnieuw." }
             )
           };
         }
@@ -8486,7 +8516,7 @@ var EngineClient = class _EngineClient {
       const secs = Math.round((timeoutMs ?? this.timeoutMs) / 1e3);
       throw new EngineError(
         this.engineExplicit ? tr2(
-          { en: `Could not reach the local accessfy.ai engine (${this.baseUrl})${timedOut ? ` within ${secs} seconds` : ""}. Check that it is running and that --api-url / ACCESSFY_API_URL is right; remove ACCESSFY_API_URL to use the accessfy.ai panel.`, tr: `Yerel accessfy.ai motoruna (${this.baseUrl}) ula\u015F\u0131lamad\u0131${timedOut ? ` (${secs} saniye i\xE7inde)` : ""}. Motorun \xE7al\u0131\u015Ft\u0131\u011F\u0131n\u0131 ve --api-url / ACCESSFY_API_URL de\u011Ferini denetleyin; accessfy.ai panelini kullanmak i\xE7in ACCESSFY_API_URL de\u011Fi\u015Fkenini kald\u0131r\u0131n.`, nl: `De lokale accessfy.ai engine (${this.baseUrl}) kon niet worden bereikt${timedOut ? ` binnen ${secs} seconden` : ""}. Controleer of deze draait en of --api-url / ACCESSFY_API_URL juist is; verwijder ACCESSFY_API_URL om het accessfy.ai-dashboard te gebruiken.` }
+          { en: `Could not reach the local Accessfy engine (${this.baseUrl})${timedOut ? ` within ${secs} seconds` : ""}. Check that it is running and that --api-url / ACCESSFY_API_URL is right; remove ACCESSFY_API_URL to use the accessfy.ai panel.`, tr: `Yerel Accessfy motoruna (${this.baseUrl}) ula\u015F\u0131lamad\u0131${timedOut ? ` (${secs} saniye i\xE7inde)` : ""}. Motorun \xE7al\u0131\u015Ft\u0131\u011F\u0131n\u0131 ve --api-url / ACCESSFY_API_URL de\u011Ferini denetleyin; accessfy.ai panelini kullanmak i\xE7in ACCESSFY_API_URL de\u011Fi\u015Fkenini kald\u0131r\u0131n.`, nl: `De lokale Accessfy-engine (${this.baseUrl}) kon niet worden bereikt${timedOut ? ` binnen ${secs} seconden` : ""}. Controleer of deze draait en of --api-url / ACCESSFY_API_URL juist is; verwijder ACCESSFY_API_URL om het accessfy.ai-dashboard te gebruiken.` }
         ) : tr2(
           { en: `Could not reach accessfy.ai (${this.baseUrl})${timedOut ? ` within ${secs} seconds` : ""}. Check your internet connection and the ACCESSFY_PANEL_URL setting (default https://app.accessfy.ai), then try again.`, tr: `accessfy.ai'ye (${this.baseUrl}) ula\u015F\u0131lamad\u0131${timedOut ? ` (${secs} saniye i\xE7inde)` : ""}. \u0130nternet ba\u011Flant\u0131n\u0131z\u0131 ve ACCESSFY_PANEL_URL ayar\u0131n\u0131 (varsay\u0131lan https://app.accessfy.ai) denetleyip yeniden deneyin.`, nl: `accessfy.ai (${this.baseUrl}) kon niet worden bereikt${timedOut ? ` binnen ${secs} seconden` : ""}. Controleer uw internetverbinding en de instelling ACCESSFY_PANEL_URL (standaard https://app.accessfy.ai) en probeer het daarna opnieuw.` }
         ),
@@ -8504,7 +8534,7 @@ var EngineClient = class _EngineClient {
       const readable = readableErrorCode(parsed, text);
       const ra = safeRetryAfter(res.headers.get("Retry-After"));
       const busy = res.status === 429 || res.status === 503;
-      const lead = busy ? tr2({ en: "The local accessfy.ai engine is busy or unavailable.", tr: "Yerel accessfy.ai motoru me\u015Fgul ya da kullan\u0131lam\u0131yor.", nl: "De lokale accessfy.ai engine is bezet of niet beschikbaar." }) + waitSentence(ra) : tr2({ en: "The local accessfy.ai engine could not complete the request.", tr: "Yerel accessfy.ai motoru iste\u011Fi tamamlayamad\u0131.", nl: "De lokale accessfy.ai engine kon de aanvraag niet voltooien." });
+      const lead = busy ? tr2({ en: "The local Accessfy engine is busy or unavailable.", tr: "Yerel Accessfy motoru me\u015Fgul ya da kullan\u0131lam\u0131yor.", nl: "De lokale Accessfy-engine is bezet of niet beschikbaar." }) + waitSentence(ra) : tr2({ en: "The local Accessfy engine could not complete the request.", tr: "Yerel Accessfy motoru iste\u011Fi tamamlayamad\u0131.", nl: "De lokale Accessfy-engine kon de aanvraag niet voltooien." });
       throw new EngineError(`${lead}${readable ? ` ${readable}` : ""}`, res.status, busy ? res.status === 429 ? "rate_limited" : "unavailable" : res.status >= 500 ? "unavailable" : "failed");
     }
     const env = parsed;
@@ -8702,7 +8732,7 @@ function scenarioSarif(outcome, level, lang, now = /* @__PURE__ */ new Date()) {
 var plural3 = (n, one, many) => n === 1 ? one : many;
 var TEXT2 = {
   en: {
-    title: (name) => `accessfy.ai scenario \xB7 ${name}`,
+    title: (name) => `Accessfy scenario \xB7 ${name}`,
     meta: (file, steps, audits, gate) => `${file} \xB7 ${steps} ${plural3(steps, "step", "steps")} \xB7 ${audits} ${plural3(audits, "audit", "audits")} \xB7 ${gate}`,
     running: (name, steps, headless) => `Running "${name}" (${steps} ${plural3(steps, "step", "steps")}) in Chromium${headless ? "" : " (visible window)"}\u2026`,
     stepLabel: (n, name) => `Step ${n} \xB7 ${name}`,
@@ -8721,7 +8751,7 @@ var TEXT2 = {
     snapshotNote: "Each audit checks the page as the browser shows it at that step (after scripts ran), with its linked CSS."
   },
   tr: {
-    title: (name) => `accessfy.ai senaryosu \xB7 ${name}`,
+    title: (name) => `Accessfy senaryosu \xB7 ${name}`,
     meta: (file, steps, audits, gate) => `${file} \xB7 ${steps} ad\u0131m \xB7 ${audits} denetim \xB7 ${gate}`,
     running: (name, steps, headless) => `"${name}" Chromium'da ko\u015Fuyor (${steps} ad\u0131m)${headless ? "" : " (g\xF6r\xFCn\xFCr pencere)"}\u2026`,
     stepLabel: (n, name) => `Ad\u0131m ${n} \xB7 ${name}`,
@@ -9910,7 +9940,7 @@ function scenarioMarkdown(scenario, file, results, outcome, gateOpts, t, opts = 
   const passed = outcome.gate.passed;
   const lines = [];
   if (opts.logo) lines.push(logoMarkdown(), "");
-  lines.push(`### ${passed ? "\u2705" : "\u274C"} accessfy.ai scenario: ${cell2(scenario.name, 80)} \u2014 ${passed ? "passed" : "failed"}`, "");
+  lines.push(`### ${passed ? "\u2705" : "\u274C"} Accessfy scenario: ${cell2(scenario.name, 80)} \u2014 ${passed ? "passed" : "failed"}`, "");
   const gate = [`WCAG 2.2 ${gateOpts.level}`, `${t.score} \u2265 ${gateOpts.minScore}`, ...gateOpts.failOn !== "none" ? [`${t.severity[gateOpts.failOn]}+`] : []].join(" \xB7 ");
   lines.push(`\`${cell2(file, 100)}\` \xB7 ${scenario.steps.length} steps \xB7 ${outcome.audits.length} audits \xB7 every page is checked at WCAG 2.2 AAA`, "");
   lines.push(`**${t.gateTitle}:** ${gate} \u2014 **${passed ? t.gatePassed : t.gateFailed}**`, "");
@@ -9939,7 +9969,7 @@ function scenarioMarkdown(scenario, file, results, outcome, gateOpts, t, opts = 
     lines.push(`| ${r.n} | ${r.step.kind} | ${target} | ${stepResultCell(r)} |`);
   }
   lines.push("", "</details>", "");
-  lines.push("Each audit checks the page as the browser showed it at that step. Scores and counts are the same as in the accessfy.ai Chrome extension.");
+  lines.push("Each audit checks the page as the browser showed it at that step. Scores and counts are the same as in the Accessfy Chrome extension.");
   lines.push("", `_${t.footer}_`);
   if (opts.jobUrl) lines.push("", `[Full log of this run](${opts.jobUrl})`);
   return lines.join("\n");
@@ -9948,7 +9978,7 @@ async function runActionScenario(input2, io, deps = {}) {
   const t = messages(resolveLang(input2.lang, {}));
   const s = scenarioText("en");
   const fail = (msg, props = {}) => {
-    io.command("error", msg, { title: "accessfy.ai scenario", ...props });
+    io.command("error", msg, { title: "Accessfy scenario", ...props });
     io.setOutput("exit-reason", "scan-error");
     io.setOutput("passed", "false");
     return 1;
@@ -9965,7 +9995,7 @@ async function runActionScenario(input2, io, deps = {}) {
     scenario = loadScenario(text, input2.file);
   } catch (err) {
     if (!(err instanceof ScenarioValidationError)) throw err;
-    for (const i of err.issues) io.command("error", `${i.step !== null ? `Step ${i.step}: ` : ""}${i.message}`, { title: "accessfy.ai scenario", file: input2.file, ...i.line !== null ? { line: String(i.line) } : {} });
+    for (const i of err.issues) io.command("error", `${i.step !== null ? `Step ${i.step}: ` : ""}${i.message}`, { title: "Accessfy scenario", file: input2.file, ...i.line !== null ? { line: String(i.line) } : {} });
     io.setOutput("exit-reason", "scan-error");
     io.setOutput("passed", "false");
     return 1;
@@ -9990,7 +10020,7 @@ Values from the environment are masked in the log and never written to the repor
     browserType = await (deps.loadBrowser ?? (() => loadChromium([input2.root, process.cwd()])))();
   } catch (err) {
     return fail(err instanceof ScenarioSetupError ? `${err.message}
-Add these steps before the accessfy.ai step:
+Add these steps before the Accessfy step:
   - run: npm install --no-save playwright
   - run: npx playwright install --with-deps chromium` : err.message);
   }
@@ -10012,7 +10042,7 @@ Add these steps before the accessfy.ai step:
   const outcome = scenarioOutcome(results, gateOpts, t);
   io.log("");
   io.log(renderScenario({ t, s, style: plain, columns: 120 }, scenario, input2.file, results, outcome, gateOpts));
-  for (const r of outcome.failedSteps) io.command("warning", `Step ${r.n} (${r.step.kind}): ${r.error ?? "failed"}`, { title: "accessfy.ai scenario step", file: input2.file, line: String(r.step.line) });
+  for (const r of outcome.failedSteps) io.command("warning", `Step ${r.n} (${r.step.kind}): ${r.error ?? "failed"}`, { title: "Accessfy scenario step", file: input2.file, line: String(r.step.line) });
   const measured = outcome.audits.filter((a) => a.page.ok);
   const lowest = measured.length ? Math.min(...measured.map((a) => a.page.score)) : null;
   io.setOutput("score", lowest === null ? "" : scoreOutputValue(lowest));
@@ -10158,7 +10188,7 @@ async function main() {
   if (process.env.GITHUB_EVENT_NAME === "deployment_status") {
     const pv = previewFromEvent(process.env.GITHUB_EVENT_NAME, event);
     if (!pv.ok) {
-      command("notice", PREVIEW_SKIP_TEXT[pv.reason], { title: "accessfy.ai: preview check skipped" });
+      command("notice", PREVIEW_SKIP_TEXT[pv.reason], { title: "Accessfy: preview check skipped" });
       setOutput("exit-reason", "skipped-no-preview");
       setOutput("passed", "");
       setOutput("sarif-valid", "false");
@@ -10171,13 +10201,13 @@ async function main() {
   }
   if (!apiKey) {
     if (isForkPullRequest(process.env.GITHUB_EVENT_NAME, event)) {
-      command("notice", FORK_SKIP_MESSAGE, { title: "accessfy.ai: check skipped" });
+      command("notice", FORK_SKIP_MESSAGE, { title: "Accessfy: check skipped" });
       setOutput("exit-reason", "skipped-no-key");
       setOutput("passed", "");
       setOutput("sarif-valid", "false");
       setOutput("summary", FORK_SKIP_MESSAGE);
       const summaryFile = process.env.GITHUB_STEP_SUMMARY;
-      if (summaryFile && advInputs.summary) appendFileSync(summaryFile, `### accessfy.ai accessibility check skipped
+      if (summaryFile && advInputs.summary) appendFileSync(summaryFile, `### Accessfy accessibility check skipped
 
 ${FORK_SKIP_MESSAGE}
 `);
@@ -10506,7 +10536,7 @@ ${FORK_SKIP_MESSAGE}
     if (token) command("add-mask", token);
     const off = fixPrDisabledReason(process.env.GITHUB_EVENT_NAME, event, process.env, token);
     if (off) {
-      command("notice", FIX_PR_DISABLED_TEXT[off], { title: "accessfy.ai: fix pull request skipped" });
+      command("notice", FIX_PR_DISABLED_TEXT[off], { title: "Accessfy: fix pull request skipped" });
     } else {
       try {
         const files = (await scanWorkspace(root)).files;
@@ -10563,7 +10593,7 @@ ${FORK_SKIP_MESSAGE}
 main().then(
   (code) => process.exit(code),
   (err) => {
-    command("error", `The accessfy.ai action stopped unexpectedly: ${err instanceof Error ? err.message : String(err)}. Re-run the job; if it happens again, contact info@accessfy.ai with the run link.`);
+    command("error", `The Accessfy action stopped unexpectedly: ${err instanceof Error ? err.message : String(err)}. Re-run the job; if it happens again, contact info@accessfy.ai with the run link.`);
     process.exit(1);
   }
 );

@@ -1,6 +1,6 @@
-# accessfy.ai Accessibility Gate (GitHub Action)
+# Accessfy Accessibility Gate (GitHub Action)
 
-**accessfy.ai** — [accessfy.ai](https://accessfy.ai) · [a1y.ai](https://a1y.ai) · Dashboard: [app.accessfy.ai](https://app.accessfy.ai)
+Site · [accessfy.ai](https://accessfy.ai) · [a1y.ai](https://a1y.ai) · Dashboard: [app.accessfy.ai](https://app.accessfy.ai)
 
 Checks your web pages for accessibility problems (WCAG 2.2) every time your workflow runs, for example on each push or pull request.
 If a page scores below your limit or has a critical problem, the job fails, so problems are caught before they reach your users.
@@ -21,7 +21,7 @@ If a page scores below your limit or has a critical problem, the job fails, so p
 
 ## What you need
 
-- An accessfy.ai account on the **Team plan or above**. CI checks (this action) and the REST API start at Team; see [Plans](#plans).
+- An accessfy.ai account on the **Pro plan or above**. CI checks (this action) start at Pro; only the REST API and the live bridge are Team and above; see [Plans](#plans).
 - An API key with the **CI audit (audit:ci)** permission. Create it in the accessfy.ai dashboard: **Settings → API keys**. Keys look like `afy_live_…` and expire one year after you create them.
 - The pages you check must belong to a site you added and verified in your accessfy.ai account.
 - The pages must be reachable from the internet. accessfy.ai checks them from its own servers, not from your GitHub runner.
@@ -44,7 +44,7 @@ jobs:
       contents: read
       security-events: write   # only needed for the optional SARIF upload below
     steps:
-      - name: accessfy.ai check
+      - name: Accessfy check
         id: accessibility
         uses: accessfy-ai/gh-action@v1
         with:
@@ -81,7 +81,7 @@ jobs:
 | `engine-url` | No longer used. It is ignored and shows a warning. | Remove it from old workflows. | none |
 | `preview-paths` | On a `deployment_status` event (Vercel, Netlify and other providers that report deployments to GitHub): the paths to check on the preview address, one per line. Only paths that start with a single `/` are used. | To check more than the home page of a preview. | `/` |
 | `preview-comment` | On a `deployment_status` event: write one comment with the result on the pull request of the deployed commit, and update it on later deployments. `true` or `false`. | Set `false` to keep only the job summary. | `true` |
-| `fix-pr` | After the check, ask accessfy.ai Code Fix for fixes, apply them to your source files and open one pull request with the changes (branch `accessfy/fix-...`). Off for pull requests from forks and for `pull_request_target`. `true` or `false`. | To get ready-made fixes as a pull request (Team plan or higher). | `false` |
+| `fix-pr` | After the check, ask Accessfy Code Fix for fixes, apply them to your source files and open one pull request with the changes (branch `accessfy/fix-...`). Off for pull requests from forks and for `pull_request_target`. `true` or `false`. | To get ready-made fixes as a pull request (plan limits apply). | `false` |
 | `fix-pr-max` | Ask for at most this many fixes in one run (1–50). | To keep fix pull requests small. | `20` |
 | `fix-pr-min-severity` | Fix only issues at this severity or above: `critical`, `serious`, `moderate` or `minor`. | To start with the most serious issues. | `minor` |
 | `scenario` | Path of a scenario file (YAML or JSON) that signs in and opens pages step by step (`goto`, `click`, `fill`, `wait`, `audit`); every `audit` step checks the page as the browser shows it at that moment. Needs Playwright installed in an earlier step and an API key with the `mcp` scope. `urls` and `sitemap` are not used then. See [Check pages behind a login](#check-pages-behind-a-login-scenario). | To check a dashboard, a checkout or a dialog that needs a login or a click. | — |
@@ -108,7 +108,7 @@ jobs:
 | Input | What it does | Default |
 |-------|--------------|---------|
 | `sitemap` | Scan the URLs in a sitemap (index and `.xml.gz` supported, same host only) | — |
-| `max-pages` | Scan at most this many pages (1-1000). A larger `maxPages` in `.accessfyrc.json` is capped at 1000, and the log says so | `50` |
+| `max-pages` | Scan at most this many pages (1-1000). A larger `maxPages` in `.accessfyrc.json` is capped at 1000, and the log says so. The page limit per run depends on your plan (Free 1; paid plans: https://accessfy.ai/pricing); pages over it are not scanned (see [Plans](#plans)) | `50` |
 | `concurrency` | Pages scanned at the same time (1-10); the action waits when the server asks it to slow down | `3` |
 | `fail-on` | Fail on findings at this severity or above: `critical`, `serious`, `moderate`, `minor`, `none` | follows `fail-on-critical` |
 | `min-score` | Minimum score (0-100) for every page | follows `threshold` |
@@ -127,7 +127,7 @@ jobs:
 
 How to read the job summary and the comment: the heading gives the number of violations, the same number as the Chrome extension. The table below it lists the violations; a row marked "needs review" is counted as a violation, but a person should confirm it. Improvement suggestions (best practice) are not violations: they have their own section and are not counted in the violations.
 
-About `report`: Excel, HTML, SARIF, Markdown and JSON are made on the runner from the scan result. PDF is the same PDF the dashboard makes, so it needs a saved scan of a verified site. The action runs on the Team plan and above, so these reports are always full reports that list every finding. If a file you asked for cannot be written, the job fails with `exit-reason: report-error` and the message says why.
+About `report`: Excel, HTML, SARIF, Markdown and JSON are made on the runner from the scan result. PDF is the same PDF the dashboard makes, so it needs a saved scan of a verified site. The action runs on the Pro plan and above, so these reports are always full reports that list every finding. If a file you asked for cannot be written, the job fails with `exit-reason: report-error` and the message says why.
 
 | Output | Meaning |
 |--------|---------|
@@ -199,18 +199,20 @@ The job passes (exit code 0) only when every page passes.
 
 ## Plan, key and limits
 
-- **Plans:** <a id="plans"></a>the same plan rules as the accessfy.ai Chrome extension. Every plan gets the same score and the same finding counts for the same page; plans differ in how much detail you see and which tools you can use.
+- **Plans:** <a id="plans"></a>the same plan rules as the Accessfy Chrome extension. Every plan gets the same score and the same finding counts for the same page; plans differ in how much detail you see and which tools you can use.
 
+  <!-- afy:plan-block:start (generated by scripts/kanal-plan-metni.ts from src/lib/plans/catalog.ts; do not edit by hand) -->
   | Plan | What you get |
   |---|---|
-  | No account | Score, finding counts and the details of 5 findings (Chrome extension and website check). |
-  | Start (free account) | MCP server, CLI and VS Code work with your key; details of 5 findings; summary report. |
-  | Pro | All finding details, WCAG AAA, scans of several pages, AI fix suggestions, full PDF and Excel reports. |
-  | Team and above | Everything in Pro, plus CI checks (this GitHub Action, the `audit:ci` key scope) and the REST API. |
+  | No account | Score, finding counts and the details of the 5 most important findings (Chrome extension and website check). The tools in your editor, the MCP server and the CLI need at least a free account and a key. |
+  | Free (free account) | Works with your key (MCP server, CLI, VS Code, editor kits). One page per check, the details of every A and AA finding on that page, summary PDF and Excel reports. |
+  | Pro | Everything in Free, plus multi-page scans (as many pages as your plan allows, the same in every channel), WCAG AAA findings, AI code fix suggestions, full PDF and Excel reports, CI checks (the GitHub Action and the `accessfy` command in CI, `audit:ci` key scope). |
+  | Team and above | Everything in Pro, plus the REST API and the live bridge. |
+  <!-- afy:plan-block:end -->
 
   Prices and the full list: https://accessfy.ai/pricing
 - **Key:** dashboard → Settings → API keys, with the **CI audit (audit:ci)** permission. Valid for one year; create a new one and update the secret before it expires.
-- **Monthly allowance:** each page checked counts as one scan in your plan's monthly scan allowance.
+- **Monthly allowance:** each page checked counts as one scan in your plan's monthly scan allowance. Monthly scans: Free 300 (at most 30 a day); on paid plans your plan's limits apply. One count is shared by every Accessfy tool (dashboard, Chrome extension, VS Code, MCP server and CLI, Claude Code, test-matchers, GitHub Action, Netlify, REST API); in a run of several pages each page counts as one scan. Pages per run: Free 1; on paid plans the page limit per run depends on your plan. The action sends the workflow run ID (`X-CI-Run-Id`) and the server counts the pages of that run; when the limit is reached (`run_page_limit`) the remaining pages are not scanned and do not use monthly scans, and the log, the annotation and the job summary say so (`exit-reason: stopped-early`).
 - **Pages are checked a few at a time** (`concurrency`, default 3; the first page alone). A page check that takes longer than 3 minutes is stopped and counts as failed. Long lists take longer; split them into several steps if needed.
 
 ## Common problems
@@ -312,11 +314,11 @@ jobs:
             /pricing
 ```
 
-Full examples: [`examples/vercel-preview.yml`](examples/vercel-preview.yml) and [`examples/netlify-preview.yml`](examples/netlify-preview.yml). accessfy.ai checks pages on sites you verified in your account: give your previews an address on your verified domain (for example a preview domain such as `preview.example.com`), or the check reports that the site is not verified. To check inside the Netlify build instead, use the accessfy.ai Netlify plugin.
+Full examples: [`examples/vercel-preview.yml`](examples/vercel-preview.yml) and [`examples/netlify-preview.yml`](examples/netlify-preview.yml). accessfy.ai checks pages on sites you verified in your account: give your previews an address on your verified domain (for example a preview domain such as `preview.example.com`), or the check reports that the site is not verified. To check inside the Netlify build instead, use the Accessfy Netlify plugin.
 
 ### Open a pull request with fixes
 
-With `fix-pr: true` the action asks accessfy.ai Code Fix (Team plan or higher) for fixes to the issues it found, applies them to your source files and opens one pull request from a new branch `accessfy/fix-...`. It changes only accessibility attributes it can place with certainty (for example `alt`, `aria-label`, `lang`, `role`); every other fix is listed in the pull request for a person, with the suggested code. When a preview of the fix branch is deployed, the recheck comment on that pull request is updated with the new score.
+With `fix-pr: true` the action asks Accessfy Code Fix (plan limits apply) for fixes to the issues it found, applies them to your source files and opens one pull request from a new branch `accessfy/fix-...`. It changes only accessibility attributes it can place with certainty (for example `alt`, `aria-label`, `lang`, `role`); every other fix is listed in the pull request for a person, with the suggested code. When a preview of the fix branch is deployed, the recheck comment on that pull request is updated with the new score.
 
 ```yaml
 permissions:
