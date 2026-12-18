@@ -1,6 +1,6 @@
-name: "accessfy.ai Accessibility Gate"
+name: "Accessfy Accessibility Gate"
 description: "Check your pages for WCAG 2.2 accessibility issues on every pull request and fail the build when they get worse."
-author: "accessfy.ai"
+author: "Accessfy"
 
 inputs:
   urls:
@@ -20,7 +20,7 @@ inputs:
     default: ""
 
   max-pages:
-    description: "Scan at most this many pages (1-1000). Empty means the value in .accessfyrc.json, otherwise 50. A larger \"maxPages\" in .accessfyrc.json is capped at 1000."
+    description: "Scan at most this many pages (1-1000). Empty means the value in .accessfyrc.json, otherwise 50. A larger \"maxPages\" in .accessfyrc.json is capped at 1000. The page limit per run depends on your plan (Free 1; paid plans: https://accessfy.ai/pricing)."
     required: false
     default: ""
 
@@ -36,7 +36,7 @@ inputs:
 
   api-key:
     description: |
-      Your accessfy.ai API key (afy_live_…, with the `audit:ci` scope; Team plan and above). Create it in the panel under
+      Your accessfy.ai API key (afy_live_…, with the `audit:ci` scope; Pro plan and above). Create it in the panel under
       Settings → API keys and store it as a GitHub secret: `api-key: ${{ secrets.ACCESSFY_API_KEY }}`. Never write the key in plain text.
       Pull requests from forks get no secrets: there the action skips the check with a notice and succeeds (`exit-reason: skipped-no-key`).
     required: true
@@ -115,8 +115,8 @@ inputs:
 
   fix-pr:
     description: |
-      true: after the check, ask accessfy.ai Code Fix for fixes, apply them to your source files and open one pull request
-      (branch accessfy/fix-...) with the changes, then post a recheck comment on it. Default: false. Needs the Team plan or higher,
+      true: after the check, ask Accessfy Code Fix for fixes, apply them to your source files and open one pull request
+      (branch accessfy/fix-...) with the changes, then post a recheck comment on it. Default: false. Plan limits apply. Needs
       `permissions: contents: write` and `pull-requests: write`, and "Allow GitHub Actions to create and approve pull requests"
       in the repository settings. Off for pull requests from forks and for pull_request_target. Fixes that cannot be applied safely
       are listed in the pull request for a person to do.
@@ -155,7 +155,7 @@ inputs:
     default: "en"
 
   report:
-    description: "Extra report files, comma separated: pdf, xlsx, html, sarif, md, json (the same reports as the Chrome extension and the CLI). Empty: none. PDF needs a saved scan of a verified site. The action runs on the Team plan and above, so these are always full reports with every finding."
+    description: "Extra report files, comma separated: pdf, xlsx, html, sarif, md, json (the same reports as the Chrome extension and the CLI). Empty: none. PDF needs a saved scan of a verified site. The action runs on the Pro plan and above, so these are always full reports with every finding."
     required: false
     default: ""
 

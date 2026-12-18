@@ -1,0 +1,24 @@
+# Accessfy: check every Vercel preview deployment and comment on the pull request.
+# Vercel reports each deployment to GitHub; this workflow runs when a deployment succeeds.
+name: Accessibility (Vercel preview)
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  pull-requests: write   # one comment on the pull request, updated on every deployment
+
+jobs:
+  accessibility:
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: accessfy-ai/gh-action@v1
+        with:
+          api-key: ${{ secrets.ACCESSFY_API_KEY }}
+          preview-paths: |
+            /
+            /pricing
+            /signup
+          threshold: 80

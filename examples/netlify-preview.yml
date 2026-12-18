@@ -1,0 +1,25 @@
+# Accessfy: check every Netlify Deploy Preview and comment on the pull request.
+# Netlify reports deploy previews to GitHub as deployments; this workflow runs when one succeeds.
+# (To check inside the Netlify build instead, use the Accessfy Netlify plugin: @accessfy/netlify-plugin.)
+name: Accessibility (Netlify Deploy Preview)
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  accessibility:
+    if: github.event.deployment_status.state == 'success' && contains(github.event.deployment.environment, 'Preview')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: accessfy-ai/gh-action@v1
+        with:
+          api-key: ${{ secrets.ACCESSFY_API_KEY }}
+          preview-paths: |
+            /
+            /products
+          level: AA
+          threshold: 85

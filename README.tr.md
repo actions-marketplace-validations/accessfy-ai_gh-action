@@ -1,8 +1,8 @@
-# accessfy.ai Erişilebilirlik Kapısı (GitHub Action)
+# Accessfy Erişilebilirlik Kapısı (GitHub Action)
 
 [English](README.md)
 
-**accessfy.ai** — [accessfy.ai](https://accessfy.ai) · [a1y.ai](https://a1y.ai) · Panel: [app.accessfy.ai](https://app.accessfy.ai)
+Site · [accessfy.ai](https://accessfy.ai) · [a1y.ai](https://a1y.ai) · Panel: [app.accessfy.ai](https://app.accessfy.ai)
 
 Web sayfalarınızı, iş akışınız her çalıştığında (örneğin her push ya da çekme isteğinde) erişilebilirlik sorunları (WCAG 2.2) için denetler.
 Bir sayfanın puanı sınırınızın altında kalırsa ya da kritik bir sorun varsa iş başarısız olur; böylece sorunlar kullanıcılarınıza ulaşmadan yakalanır.
@@ -21,7 +21,7 @@ Bir sayfanın puanı sınırınızın altında kalırsa ya da kritik bir sorun v
 
 ## Neye ihtiyacınız var
 
-- **Team ya da üzeri** planda bir accessfy.ai hesabı. CI denetimi (bu eylem) ve REST API Team planıyla başlar; aşağıdaki plan tablosuna bakın.
+- **Pro ya da üzeri** planda bir accessfy.ai hesabı. CI denetimi (bu eylem) Pro planıyla, REST API Team planıyla başlar; aşağıdaki plan tablosuna bakın.
 - **CI denetimi (audit:ci)** izni olan bir API anahtarı. accessfy.ai panelinde oluşturun: **Ayarlar → API anahtarları**. Anahtarlar `afy_live_…` biçimindedir ve oluşturulduktan bir yıl sonra süresi dolar.
 - Denetlediğiniz sayfalar, accessfy.ai hesabınıza ekleyip doğruladığınız bir siteye ait olmalıdır.
 - Sayfalar internetten erişilebilir olmalıdır. accessfy.ai onları GitHub çalıştırıcınızdan değil, kendi sunucularından denetler.
@@ -44,7 +44,7 @@ jobs:
       contents: read
       security-events: write   # yalnız aşağıdaki isteğe bağlı SARIF yüklemesi için gerekir
     steps:
-      - name: accessfy.ai denetimi
+      - name: Accessfy denetimi
         id: accessibility
         uses: accessfy-ai/gh-action@v1
         with:
@@ -81,7 +81,7 @@ jobs:
 | `engine-url` | Artık kullanılmıyor. Yok sayılır ve uyarı verir. | Eski iş akışlarından kaldırın. | yok |
 | `preview-paths` | `deployment_status` olayında (Vercel, Netlify ve dağıtımı GitHub'a bildiren öbür sağlayıcılar): önizleme adresinde denetlenecek yollar, satır başına bir tane. Yalnız tek `/` ile başlayan yollar kullanılır. | Önizlemenin ana sayfasından fazlasını denetlemek için. | `/` |
 | `preview-comment` | `deployment_status` olayında: dağıtılan commit'in pull request'ine sonuçla tek yorum yazar, sonraki dağıtımlarda günceller. `true` ya da `false`. | Yalnız iş özeti istiyorsanız `false`. | `true` |
-| `fix-pr` | Denetimden sonra accessfy.ai Code Fix'ten düzeltme ister, kaynak dosyalarınıza uygular ve değişikliklerle tek bir pull request açar (dal `accessfy/fix-...`). Fork'tan gelen pull request'lerde ve `pull_request_target`'ta kapalıdır. `true` ya da `false`. | Hazır düzeltmeleri pull request olarak almak için (Team planı ve üstü). | `false` |
+| `fix-pr` | Denetimden sonra Accessfy Code Fix'ten düzeltme ister, kaynak dosyalarınıza uygular ve değişikliklerle tek bir pull request açar (dal `accessfy/fix-...`). Fork'tan gelen pull request'lerde ve `pull_request_target`'ta kapalıdır. `true` ya da `false`. | Hazır düzeltmeleri pull request olarak almak için (plan sınırları geçerlidir). | `false` |
 | `fix-pr-max` | Bir koşuda en çok bu kadar düzeltme iste (1–50). | Düzeltme pull request'lerini küçük tutmak için. | `20` |
 | `fix-pr-min-severity` | Yalnız bu önem ve üstündeki sorunları düzelt: `critical`, `serious`, `moderate` ya da `minor`. | En ciddi sorunlardan başlamak için. | `minor` |
 | `scenario` | Oturum açıp sayfaları adım adım açan senaryo dosyasının yolu (YAML ya da JSON; `goto`, `click`, `fill`, `wait`, `audit`); her `audit` adımı sayfayı tarayıcının o anda gösterdiği hâliyle denetler. Önceki bir adımda kurulmuş Playwright ve `mcp` kapsamlı API anahtarı ister. Bu kipte `urls` ve `sitemap` kullanılmaz. Bkz. [Giriş arkasındaki sayfaları denetleme](#giriş-arkasındaki-sayfaları-denetleme-scenario). | Oturum ya da tıklama gerektiren pano, ödeme adımı ya da açılır pencereyi denetlemek için. | — |
@@ -105,9 +105,9 @@ jobs:
 
 CI özellikleri (temel çizgi, eşikler, site haritası, PR yorumu, rapor dosyaları) için girdi ve çıktıların tamamı İngilizce README'nin [CI features](README.md#ci-features-baseline-thresholds-sitemap-pr-comment-reports) bölümündedir. Öne çıkanlar:
 
-- `report`: ek rapor dosyaları, virgülle: `pdf`, `xlsx`, `html`, `sarif`, `md`, `json` (Chrome uzantısı ve CLI ile aynı raporlar). PDF, panelin ürettiği PDF'tir; doğrulanmış bir sitenin kayıtlı taramasını ister. Eylem Team ve üzeri planda çalıştığı için bu raporlar her zaman bütün bulguları içeren tam rapordur. İstenen dosya yazılamazsa iş `exit-reason: report-error` ile başarısız olur.
+- `report`: ek rapor dosyaları, virgülle: `pdf`, `xlsx`, `html`, `sarif`, `md`, `json` (Chrome uzantısı ve CLI ile aynı raporlar). PDF, panelin ürettiği PDF'tir; doğrulanmış bir sitenin kayıtlı taramasını ister. Eylem Pro ve üzeri planda çalıştığı için bu raporlar her zaman bütün bulguları içeren tam rapordur. İstenen dosya yazılamazsa iş `exit-reason: report-error` ile başarısız olur.
 - `report-dir`: bütün rapor dosyaları için çalışma alanı içinde tek klasör (varsayılan `accessfy-report`). `report-dir`, `baseline`, `sarif-file` ve `config` çalışma alanının dışına çıkamaz: `..`, mutlak yol ya da dışarıyı gösteren sembolik bağ reddedilir. `update-baseline: true` ile temel çizgi dosyası (girdiden ya da `.accessfyrc.json` dosyasından) `.json` ile bitmeli ve adı nokta ile başlayan bir klasörde (ör. `.github`) olmamalıdır; eylem bunu hiçbir sayfayı taramadan önce denetler.
-- `max-pages`: en çok 1000. `.accessfyrc.json` içindeki daha büyük `maxPages` 1000'e indirilir ve günlükte yazılır.
+- `max-pages`: en çok 1000. `.accessfyrc.json` içindeki daha büyük `maxPages` 1000'e indirilir ve günlükte yazılır. Koşu başına sayfa sınırı planınıza göre uygulanır (Free 1, ücretli planlar: https://accessfy.ai/pricing); sınırı aşan sayfalar taranmaz.
 - `exit-reason`: `passed`, `gate-failed`, `scan-error`, `stopped-early`, `report-error` ya da `skipped-no-key` (fork'tan çekme isteği; denetim çalışmadı).
 - `lang: tr`: iş özeti, PR yorumu ve iletiler Türkçe olur; `lang: nl` Felemenkçe (varsayılan İngilizce).
 - İş özeti ve PR yorumu nasıl okunur: başlık, Chrome uzantısıyla aynı ihlal sayısını verir. Altındaki tablo ihlalleri listeler; "inceleme gerekli" etiketli satır ihlal sayısına dahildir, ama bir kişinin doğrulaması gerekir. İyileştirme önerileri (en iyi uygulama) ihlal değildir: ayrı bölümde listelenir ve ihlal sayısına girmez.
@@ -125,18 +125,20 @@ CI özellikleri (temel çizgi, eşikler, site haritası, PR yorumu, rapor dosyal
 
 ## Plan, anahtar ve sınırlar
 
-- **Planlar:** accessfy.ai Chrome uzantısıyla aynı plan kuralları. Aynı sayfa için her planda puan ve bulgu sayıları aynıdır; planlar, ne kadar ayrıntı gördüğünüzde ve hangi araçları kullanabildiğinizde ayrılır.
+- **Planlar:** Accessfy Chrome uzantısıyla aynı plan kuralları. Aynı sayfa için her planda puan ve bulgu sayıları aynıdır; planlar, ne kadar ayrıntı gördüğünüzde ve hangi araçları kullanabildiğinizde ayrılır.
 
+  <!-- afy:plan-block:start (generated by scripts/kanal-plan-metni.ts from src/lib/plans/catalog.ts; do not edit by hand) -->
   | Plan | Neler var |
   |---|---|
-  | Hesapsız | Puan, bulgu sayıları ve 5 bulgunun ayrıntısı (Chrome uzantısı ve sitedeki denetim). |
-  | Start (ücretsiz hesap) | MCP sunucusu, CLI ve VS Code anahtarınızla çalışır; 5 bulgunun ayrıntısı; özet rapor. |
-  | Pro | Bütün bulgu ayrıntıları, WCAG AAA, birden çok sayfa taraması, yapay zekâ düzeltme önerileri, tam PDF ve Excel raporları. |
-  | Team ve üzeri | Pro'daki her şey, ayrıca CI denetimi (bu GitHub Action, `audit:ci` anahtar kapsamı) ve REST API. |
+  | Hesapsız | Puan, bulgu sayıları ve en önemli 5 bulgunun ayrıntısı (Chrome uzantısı ve sitedeki denetim). Editörünüzdeki araçlar, MCP sunucusu ve CLI en az ücretsiz bir hesap ve anahtar ister. |
+  | Free (ücretsiz hesap) | Anahtarınızla çalışır (MCP sunucusu, CLI, VS Code, editör kitleri). Denetim başına tek sayfa, o sayfadaki her A ve AA bulgusunun ayrıntısı, özet PDF ve Excel raporları. |
+  | Pro | Free'deki her şey, ayrıca birden çok sayfa taraması (planınızın izin verdiği sayıda sayfa, her kanalda aynı), WCAG AAA bulguları, yapay zekâ kod düzeltme önerileri, tam PDF ve Excel raporları, CI denetimi (GitHub Action ve CI'da `accessfy` komutu, `audit:ci` anahtar kapsamı). |
+  | Team ve üzeri | Pro'daki her şey, ayrıca REST API ve canlı köprü. |
+  <!-- afy:plan-block:end -->
 
   Fiyatlar ve tam liste: https://accessfy.ai/pricing
 - **Anahtar:** panel → Ayarlar → API anahtarları, **CI denetimi (audit:ci)** izniyle. Bir yıl geçerlidir; süresi dolmadan yenisini oluşturup sırrı güncelleyin.
-- **Aylık hak:** denetlenen her sayfa, planınızın aylık tarama hakkından bir tarama düşer.
+- **Aylık hak:** denetlenen her sayfa, planınızın aylık tarama hakkından bir tarama düşer. Aylık tarama hakkı: Free 300 (günde en çok 30); ücretli planlarda plan sınırları geçerlidir. Tüm Accessfy araçları tek sayacı paylaşır (panel, Chrome uzantısı, VS Code, MCP sunucusu ve CLI, Claude Code, test-matchers, GitHub Action, Netlify, REST API); birden çok sayfalı koşuda her sayfa bir tarama sayılır. Koşu başına sayfa: Free 1; ücretli planlarda sınır planınıza göre uygulanır. Eylem iş akışı koşu kimliğini (`X-CI-Run-Id`) gönderir ve sunucu o koşunun sayfalarını sayar; sınır dolunca (`run_page_limit`) kalan sayfalar taranmaz ve aylık haktan düşmez, günlük, ek açıklama ve iş özeti bunu yazar (`exit-reason: stopped-early`).
 - **Sayfalar birkaçı birlikte denetlenir** (`concurrency`, varsayılan 3; ilk sayfa tek başına). 3 dakikadan uzun süren bir sayfa denetimi durdurulur ve başarısız sayılır. Uzun listeler daha uzun sürer; gerekirse birkaç adıma bölün.
 
 ## Sık sorunlar
@@ -221,7 +223,7 @@ Vercel ve Netlify her dağıtımı GitHub'a bildirir. Eylemi `deployment_status`
 
 ### Düzeltmelerle pull request açma
 
-`fix-pr: true` ile eylem bulduğu sorunlar için accessfy.ai Code Fix'ten (Team planı ve üstü) düzeltme ister, kaynak dosyalarınıza uygular ve yeni bir `accessfy/fix-...` dalından tek bir pull request açar. Yalnız kesin yerleştirebildiği erişilebilirlik özniteliklerini değiştirir (ör. `alt`, `aria-label`, `lang`, `role`); öbür düzeltmeler önerilen kodla birlikte pull request'te bir kişinin yapması için listelenir. İzinler: `contents: write`, `pull-requests: write` ve **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. Fork'tan gelen pull request'lerde ve `pull_request_target`'ta kapalıdır; pull request'e anahtar, jeton ya da günlük yazılmaz. Örnek: [`examples/fix-pr.yml`](examples/fix-pr.yml).
+`fix-pr: true` ile eylem bulduğu sorunlar için Accessfy Code Fix'ten (plan sınırları geçerlidir) düzeltme ister, kaynak dosyalarınıza uygular ve yeni bir `accessfy/fix-...` dalından tek bir pull request açar. Yalnız kesin yerleştirebildiği erişilebilirlik özniteliklerini değiştirir (ör. `alt`, `aria-label`, `lang`, `role`); öbür düzeltmeler önerilen kodla birlikte pull request'te bir kişinin yapması için listelenir. İzinler: `contents: write`, `pull-requests: write` ve **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. Fork'tan gelen pull request'lerde ve `pull_request_target`'ta kapalıdır; pull request'e anahtar, jeton ya da günlük yazılmaz. Örnek: [`examples/fix-pr.yml`](examples/fix-pr.yml).
 
 ### Giriş arkasındaki sayfaları denetleme (scenario)
 

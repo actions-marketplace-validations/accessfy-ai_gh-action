@@ -1,0 +1,33 @@
+# Accessfy: check the site and open one pull request with Accessfy Code Fix changes (Team plan or higher).
+# Also turn on Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Accessibility fixes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday
+
+permissions:
+  contents: write        # to create the accessfy/fix-... branch
+  pull-requests: write   # to open the pull request and its recheck comment
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: accessfy-ai/gh-action@v1
+        id: accessibility
+        with:
+          urls: |
+            https://example.com
+            https://example.com/signup
+          api-key: ${{ secrets.ACCESSFY_API_KEY }}
+          fix-pr: true
+          fix-pr-max: 20
+          fix-pr-min-severity: serious
+      - name: Show the fix pull request
+        if: steps.accessibility.outputs.fix-pr-url != ''
+        env:
+          FIX_PR_URL: ${{ steps.accessibility.outputs.fix-pr-url }}
+        run: echo "Fix pull request: $FIX_PR_URL"
